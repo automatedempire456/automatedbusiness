@@ -48,7 +48,8 @@ jobs:
         env:
           FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
           FOURTHWALL_API_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
-          FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID }}
+          FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID || 'pro_8be1acca2fe7403f89' }}
+          SYNC_LIMIT: "1"
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
@@ -63,7 +64,7 @@ jobs:
           echo "::notice title=report::$(head -c 30000 report.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
 
       - name: Persist synced product IDs
-        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        if: always() && inputs.mode != 'list-templates' && inputs.dry_run != true
         run: |
           git config user.name "coldfax-bot"
           git config user.email "bot@coldfax.shop"
