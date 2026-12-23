@@ -1,0 +1,438 @@
+[
+  {
+    "id": "prod-bs-flirting",
+    "slug": "im-not-flirting-just-hot-and-friendly",
+    "title": "I’m not flirting, I’m just hot and friendly.",
+    "description": "The #1 highest-converting dating/confidence back-print format across US & UK social stores. Heavyweight matte cotton with bold condensed cream serif lettering.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_01_flirting_1797975043563.jpg",
+    "print": {
+      "lines": [
+        "I’M NOT FLIRTING",
+        "I’M JUST HOT",
+        "AND FRIENDLY."
+      ],
+      "inkHex": "#EFECE0",
+      "scaleX": 0.78,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-therapist",
+    "slug": "someones-therapist-knows-my-full-name",
+    "title": "someone’s therapist definitely knows my full name.",
+    "description": "Massive bestseller across Etsy, NOFLTRS, and TikTok Shop. Crisp heavyweight white blank with deep matte black editorial serif print on the upper back.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_02_therapist_1797975043219.jpg",
+    "print": {
+      "lines": [
+        "someone’s therapist",
+        "definitely knows",
+        "my full name."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.98,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-party",
+    "slug": "dont-party-with-me-plans-tomorrow",
+    "title": "don’t party with me if you have plans tomorrow.",
+    "description": "Nightlife staple on washed charcoal heavyweight cotton. Warm off-white condensed serif ink blended seamlessly into the garment texture.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_03_party_1797975042819.jpg",
+    "print": {
+      "lines": [
+        "don’t party with me",
+        "if you have plans",
+        "tomorrow."
+      ],
+      "inkHex": "#EDE9DC",
+      "scaleX": 0.8,
+      "lineHeight": 0.98,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-wrong",
+    "slug": "i-may-be-wrong-highly-unlikely",
+    "title": "i may be wrong, but it’s highly unlikely.",
+    "description": "Evergreen deadpan bestseller with thousands of verified marketplace sales. Clean European café aesthetic on thick matte off-white cotton.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_04_wrong_1797975043801.jpg",
+    "print": {
+      "lines": [
+        "i may be wrong,",
+        "but it’s highly",
+        "unlikely."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.85,
+      "lineHeight": 0.98,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-trusts-me",
+    "slug": "she-trusts-me-big-mistake",
+    "title": "she trusts me. big mistake.",
+    "description": "Short 5-word punchline built to read instantly from across the street. Matte cream serif ink on jet-black boxy cotton.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_05_trusts_me_1797975044253.jpg",
+    "print": {
+      "lines": [
+        "she trusts me.",
+        "big mistake."
+      ],
+      "inkHex": "#EDE6D4",
+      "scaleX": 0.84,
+      "lineHeight": 0.94,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-bs-too-much",
+    "slug": "if-im-too-much-go-find-less",
+    "title": "if i’m too much, go find less.",
+    "description": "Direct two-line statement printed crisp in deep matte black across cream heavyweight cotton. Boxy unisex fit, clean collar, zero clutter.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_06_too_much_1797975043709.jpg",
+    "print": {
+      "lines": [
+        "if i’m too much,",
+        "go find less."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.86,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.2
+    }
+  },
+  {
+    "id": "prod-bs-fall-in-love",
+    "slug": "dont-fall-in-love-with-me",
+    "title": "don’t fall in love with me.",
+    "description": "Classic dating warning back-print tee inspired by top UK/US streetwear sellers. Heavyweight matte black cotton with cream condensed serif ink.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_07_fall_in_love_1798061655259.jpg",
+    "print": {
+      "lines": [
+        "don’t fall",
+        "in love",
+        "with me."
+      ],
+      "inkHex": "#ECE7D5",
+      "scaleX": 0.85,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.84,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-sorry-late",
+    "slug": "sorry-im-late-i-didnt-want-to-come",
+    "title": "sorry i’m late, i didn’t want to come.",
+    "description": "All-time multi-thousand-sales dry humor classic re-cut on crisp heavyweight white cotton with sharp all-caps black serif typography.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_08_sorry_late_1798061656645.jpg",
+    "print": {
+      "lines": [
+        "SORRY",
+        "I’M LATE,",
+        "I DIDN’T WANT",
+        "TO COME."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.8,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.15
+    }
+  },
+  {
+    "id": "prod-bs-bad-decisions",
+    "slug": "ask-me-about-my-bad-decisions",
+    "title": "ask me about my bad decisions.",
+    "description": "Built for bars, house parties, and weekend trips. Washed charcoal heavyweight blank with warm cream condensed serif ink across the upper back.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_09_bad_decisions_1798061656142.jpg",
+    "print": {
+      "lines": [
+        "ask me about",
+        "my bad",
+        "decisions."
+      ],
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-buy-drink",
+    "slug": "if-youre-reading-this-buy-me-a-drink",
+    "title": "if you’re reading this, buy me a drink.",
+    "description": "Proven festival, birthday, and bar-crawl tee on cream heavyweight cotton. Matte black serif print designed to pay for itself on the first night out.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_10_buy_drink_1798061657341.jpg",
+    "print": {
+      "lines": [
+        "if you’re reading",
+        "this, buy me",
+        "a drink."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-escalate",
+    "slug": "i-dont-drink-i-escalate",
+    "title": "i don’t drink, i escalate.",
+    "description": "Proven nightlife bestseller modeled on top-converting UK/US statement tee stores. Heavyweight matte black cotton with bold cream serif back print.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_11_escalate_1798061855655.jpg",
+    "print": {
+      "lines": [
+        "i don’t drink,",
+        "i escalate."
+      ],
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.84,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-bs-judge-me",
+    "slug": "too-lazy-to-explain-myself-just-judge-me",
+    "title": "too lazy to explain myself, just judge me.",
+    "description": "Effortless deadpan statement printed in deep matte black serif across crisp heavyweight white cotton.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_12_judge_me_1798061856697.jpg",
+    "print": {
+      "lines": [
+        "too lazy to",
+        "explain myself,",
+        "just judge me."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-explaining",
+    "slug": "im-not-arguing-im-explaining-why-im-right",
+    "title": "i’m not arguing, i’m explaining why i’m right.",
+    "description": "Evergreen high-volume gift tee re-imagined on washed charcoal heavyweight cotton with warm cream editorial serif typography.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_13_explaining_1798061858004.jpg",
+    "print": {
+      "lines": [
+        "i’m not arguing,",
+        "i’m explaining",
+        "why i’m right."
+      ],
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.8,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-italian",
+    "slug": "everything-i-love-is-expensive-illegal-or-italian",
+    "title": "everything i love is expensive, illegal, or italian.",
+    "description": "Editorial cream heavyweight tee with sharp black serif print — made for espresso patios, Euro-summer trips, and high-save Reels.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_14_italian_1798061857412.jpg",
+    "print": {
+      "lines": [
+        "everything i love",
+        "is expensive, illegal,",
+        "or italian."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.78,
+      "lineHeight": 0.98,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-miss-you",
+    "slug": "i-dont-miss-you",
+    "title": "i don’t miss you.",
+    "description": "Four words printed huge across matte jet-black heavyweight cotton. Inspired by WearCaption’s bestselling breakup & situationship line.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_15_miss_you_1798061856822.jpg",
+    "print": {
+      "lines": [
+        "I DON’T",
+        "MISS YOU."
+      ],
+      "inkHex": "#EFECE0",
+      "scaleX": 0.78,
+      "lineHeight": 0.92,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-bs-stay-if",
+    "slug": "ill-stay-if-you-ask",
+    "title": "i’ll stay if you ask.",
+    "description": "Minimalist after-dark statement on cream heavyweight cotton. Bold condensed matte black serif back print made for blue-hour Reels.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_16_stay_if_1798061871604.jpg",
+    "print": {
+      "lines": [
+        "I’LL STAY",
+        "IF YOU ASK."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.94,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-bs-staring",
+    "slug": "keep-staring-maybe-youll-grow-a-personality",
+    "title": "keep staring, maybe you’ll grow a personality.",
+    "description": "High-impact all-caps cream serif statement across the shoulders of a heavyweight matte black boxy tee. Instant double-take in crowds.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_17_staring_1798061871838.jpg",
+    "print": {
+      "lines": [
+        "KEEP STARING,",
+        "MAYBE YOU’LL GROW",
+        "A PERSONALITY."
+      ],
+      "inkHex": "#EFECE0",
+      "scaleX": 0.76,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-2pm",
+    "slug": "please-stop-talking-to-me-before-2-pm",
+    "title": "please stop talking to me before 2 pm.",
+    "description": "Iced coffee morning essential on crisp heavyweight white cotton. Deep black editorial serif print with boxy unisex drape.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_18_before_2pm_1798061872028.jpg",
+    "print": {
+      "lines": [
+        "please stop",
+        "talking to me",
+        "before 2 pm."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-wrong-decisions",
+    "slug": "wrong-decisions-great-stories",
+    "title": "wrong decisions, great stories.",
+    "description": "Modeled on dumbfax.shop’s top-selling ironic slogan angle. Washed charcoal heavyweight cotton with warm cream condensed serif lettering.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_19_wrong_decisions_1798061871954.jpg",
+    "print": {
+      "lines": [
+        "wrong",
+        "decisions,",
+        "great stories."
+      ],
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.82,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-bs-ignore-price",
+    "slug": "ignore-the-price-tag-i-needed-this",
+    "title": "ignore the price tag, i needed this.",
+    "description": "Playful impulse-buy statement inspired by dumbfax.shop’s viral shopping tee. Heavyweight cream cotton with bold matte black serif ink.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/bestseller_20_ignore_price_1798061872870.jpg",
+    "print": {
+      "lines": [
+        "ignore the",
+        "price tag,",
+        "i needed this."
+      ],
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  }
+]

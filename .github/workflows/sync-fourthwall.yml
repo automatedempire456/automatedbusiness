@@ -1,0 +1,63 @@
+name: Auto-Sync Products to Fourthwall ($0 API)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "automation/catalog.json"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Action: sync (upload new tees) or list-templates"
+        type: choice
+        options: ["sync", "list-templates"]
+        default: "sync"
+      dry_run:
+        description: "Preview pending products without calling Fourthwall API"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python Pillow & fetch PT Serif Bold font
+        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          mkdir -p automation/fonts
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/ptserif/PT_Serif-Web-Bold.ttf" -o automation/fonts/PTSerif-Bold.ttf
+
+      - name: Validate catalog
+        run: node scripts/sync-fourthwall.mjs validate
+
+      - name: Run Fourthwall Open API sync
+        env:
+          FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
+          FOURTHWALL_API_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
+          FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: node scripts/sync-fourthwall.mjs ${{ inputs.mode || 'sync' }}
+
+      - name: Persist synced product IDs
+        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        run: |
+          git config user.name "coldfax-bot"
+          git config user.email "bot@coldfax.shop"
+          git add automation/fourthwall-synced.json
+          git diff --cached --quiet || git commit -m "chore(fourthwall): record auto-uploaded products"
+          git push
