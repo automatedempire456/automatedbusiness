@@ -65,7 +65,9 @@ jobs:
           PUBLIC_REPO_RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
         run: |
           if [ "$DRY_RUN" != "true" ]; then sleep 15; fi
-          node scripts/autopost-instagram.mjs publish
+          set -o pipefail
+          node scripts/autopost-instagram.mjs publish 2>&1 | tee run.log || { echo "::error title=publish::$(tail -n 15 run.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
+          echo "::notice title=publish::$(tail -n 15 run.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
 
       - name: Persist updated queue state
         if: inputs.dry_run != true
