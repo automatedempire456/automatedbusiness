@@ -49,7 +49,6 @@ jobs:
           FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
           FOURTHWALL_API_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
           FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID || 'pro_8be1acca2fe7403f89' }}
-          SYNC_LIMIT: "1"
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
