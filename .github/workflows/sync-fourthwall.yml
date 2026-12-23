@@ -51,7 +51,16 @@ jobs:
           FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
-        run: node scripts/sync-fourthwall.mjs ${{ inputs.mode || 'sync' }}
+        run: |
+          set -o pipefail
+          node scripts/sync-fourthwall.mjs ${{ inputs.mode || 'sync' }} 2>&1 | tee run.log
+
+      - name: Report output
+        if: always()
+        run: |
+          [ -f run.log ] || exit 0
+          if [ "${{ inputs.mode }}" = "list-templates" ]; then grep -iE 'tee|t-shirt|error' run.log > report.log || true; else tail -n 60 run.log > report.log; fi
+          echo "::notice title=report::$(head -c 30000 report.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
 
       - name: Persist synced product IDs
         if: inputs.mode != 'list-templates' && inputs.dry_run != true
