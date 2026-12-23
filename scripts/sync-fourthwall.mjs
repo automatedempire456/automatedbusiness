@@ -111,7 +111,7 @@ async function uploadArtworkAndGetImageId(pngPath, filename) {
   const uploadMeta = await fwFetch("/media/upload-url", {
     method: "POST",
     body: JSON.stringify({
-      filename,
+      fileName: filename,
       contentType: "image/png",
       size: bytes.length,
     }),
@@ -123,7 +123,10 @@ async function uploadArtworkAndGetImageId(pngPath, filename) {
 
   const putRes = await fetch(uploadMeta.uploadUrl, {
     method: "PUT",
-    headers: { "Content-Type": "image/png" },
+    headers: {
+      "Content-Type": "image/png",
+      "x-goog-content-length-range": `0,${bytes.length}`,
+    },
     body: bytes,
   });
   if (!putRes.ok) {
@@ -148,17 +151,40 @@ async function uploadArtworkAndGetImageId(pngPath, filename) {
 
 async function pickTemplateId(preferredId) {
   if (preferredId && preferredId.trim()) return preferredId.trim();
-  const data = await fwFetch("/product-templates");
-  const list = Array.isArray(data) ? data : data?.results || data?.templates || [];
-  const tee =
-    list.find((t) => /heavyweight|oversize|boxy/i.test(t.name || "") && /tee|shirt/i.test(t.name || "")) ||
-    list.find((t) => /unisex.*tee|t-shirt|comfort/i.test(t.name || "")) ||
-    list[0];
-  if (!tee?.id) {
-    throw new Error("No product template found in Fourthwall account.");
+  const all = await listTemplates();
+  const list = all.filter((t) => t.supportsBackendRendering !== false);
+  const tee = list.find(
+    (t) => /heavyweight|oversize|boxy/i.test(t.name || "") && /tee|t-shirt/i.test(t.name || "")
+  );
+  if (!tee?.productId) {
+    throw new Error(
+      `No heavyweight/boxy tee found among ${all.length} templates. Run list-templates and set FOURTHWALL_TEMPLATE_ID.`
+    );
   }
-  console.log(`Auto-selected template: ${tee.name} (${tee.id})`);
-  return tee.id;
+  console.log(`Auto-selected template: ${tee.name} (${tee.productId})`);
+  return tee.productId;
+}
+
+// Fourthwall takes a USD margin over base cost, so convert the EUR retail price at today's rate.
+async function marginFor(templateId, priceEur) {
+  const tpl = (await listTemplates()).find((t) => t.productId === templateId);
+  if (tpl?.basePrice?.currency !== "USD") throw new Error(`No USD base price for template ${templateId}`);
+  const res = await fetch("https://api.frankfurter.app/latest?from=EUR&to=USD");
+  const rate = (await res.json())?.rates?.USD;
+  if (!rate) throw new Error("Could not read EUR/USD exchange rate.");
+  const margin = Math.round((priceEur * rate - tpl.basePrice.amount) * 100) / 100;
+  if (!(margin > 0)) throw new Error(`€${priceEur} does not cover the base cost of ${tpl.name}`);
+  return margin;
+}
+
+async function listTemplates() {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const data = await fwFetch(`/product-templates/page/${page}`);
+    const results = data?.results || [];
+    all.push(...results);
+    if (results.length === 0 || all.length >= (data?.total || 0)) return all;
+  }
 }
 
 async function main() {
@@ -176,10 +202,8 @@ async function main() {
   }
 
   if (mode === "list-templates") {
-    const data = await fwFetch("/product-templates");
-    const list = Array.isArray(data) ? data : data?.results || data?.templates || [];
-    for (const t of list) {
-      console.log(`${t.id} | ${t.name || "Untitled"}`);
+    for (const t of await listTemplates()) {
+      console.log(`${t.productId} | ${t.brand} | ${t.name} | ${t.basePrice?.amount} ${t.basePrice?.currency}`);
     }
     return;
   }
@@ -221,6 +245,7 @@ async function main() {
     console.log(`Uploading artwork to Fourthwall media library...`);
     const imageId = await uploadArtworkAndGetImageId(pngPath, `coldfax-${item.slug}.png`);
 
+    const profitMargin = await marginFor(templateId, item.priceEur);
     console.log(`Creating product: ${item.title}`);
     const created = await fwFetch("/products", {
       method: "POST",
@@ -229,20 +254,23 @@ async function main() {
         name: item.title,
         description: item.description,
         productTemplateId: templateId,
+        colors: [item.color === "white" ? "White" : "Black"],
         regions: [{ region: "back", imageId }],
+        profitMargin,
+        publishOnCreate: true,
       }),
     });
 
     synced[item.id] = {
-      fourthwallProductId: created?.id || null,
+      fourthwallProductId: created?.productId || null,
       imageId,
       templateId,
       syncedAt: new Date().toISOString(),
     };
     saveJson(SYNCED_PATH, synced);
     createdCount += 1;
-    // Respect Fourthwall's 20/min upload-url rate limit
-    await new Promise((r) => setTimeout(r, 3500));
+    // Respect Fourthwall's 5/min product creation rate limit
+    await new Promise((r) => setTimeout(r, 13000));
   }
 
   await notifyDiscord(
