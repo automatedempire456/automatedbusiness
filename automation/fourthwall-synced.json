@@ -4,5 +4,119 @@
     "imageId": "de863bb4719d8f1d41b9f12dbb116e63",
     "templateId": "pro_8be1acca2fe7403f89",
     "syncedAt": "2026-12-23T23:13:59.091Z"
+  },
+  "prod-bs-therapist": {
+    "fourthwallProductId": "2bda6317-0d31-49dd-bb4e-fca906e0c794",
+    "imageId": "7dc68b6b8482b8db79954e343ec5bbb6",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:15:20.483Z"
+  },
+  "prod-bs-party": {
+    "fourthwallProductId": "a8d553a2-9449-4e1e-b1fc-0be40325290e",
+    "imageId": "25a0569944292804aef616e8f822c43d",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:15:40.717Z"
+  },
+  "prod-bs-wrong": {
+    "fourthwallProductId": "28ae3da4-adca-42c9-822a-e4591d642276",
+    "imageId": "1ba4f82a1f33e875e415d641d6a0094b",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:16:00.945Z"
+  },
+  "prod-bs-trusts-me": {
+    "fourthwallProductId": "027ba4b4-5d5f-4ecb-81d8-136c1e86e5e2",
+    "imageId": "816651c183ac245827b37112b6b85703",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:16:21.287Z"
+  },
+  "prod-bs-too-much": {
+    "fourthwallProductId": "6b76393a-b05c-473b-8d2f-5ff93e5a3823",
+    "imageId": "728721fc7a7c97723c603b44f9830e44",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:16:42.501Z"
+  },
+  "prod-bs-fall-in-love": {
+    "fourthwallProductId": "20259bda-bf25-4657-95bf-8abdb587a8d7",
+    "imageId": "c1e7995310305c253e9754acae3165c7",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:17:03.435Z"
+  },
+  "prod-bs-sorry-late": {
+    "fourthwallProductId": "c8158a62-269c-4044-b106-1a949aaa932b",
+    "imageId": "381ae1ffae0b03d7254650f9ea7eb807",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:17:24.093Z"
+  },
+  "prod-bs-bad-decisions": {
+    "fourthwallProductId": "3b024ec7-873c-4411-86ea-27f795dc4703",
+    "imageId": "9a482c1e5976e0fc6608ea5120667250",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:17:44.708Z"
+  },
+  "prod-bs-buy-drink": {
+    "fourthwallProductId": "39aa9485-5990-4af2-aac3-a20b7da5e088",
+    "imageId": "30e5c7c0d9e2037477094b4ba0c54ce8",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:18:04.758Z"
+  },
+  "prod-bs-escalate": {
+    "fourthwallProductId": "cdb80cd8-5c50-4b12-8a33-764e8b050c35",
+    "imageId": "4c203a3bd8d8b4a5193714e95221dc77",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:18:24.872Z"
+  },
+  "prod-bs-judge-me": {
+    "fourthwallProductId": "b23329bf-e6b8-4abf-b54e-6e99b1eae49c",
+    "imageId": "57319a326b7f137edd0a3dc26b683519",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:18:45.005Z"
+  },
+  "prod-bs-explaining": {
+    "fourthwallProductId": "b354a088-c66b-4344-9530-6814ff5c499f",
+    "imageId": "442479c0c756691c7befb69d026a0a5e",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:19:05.139Z"
+  },
+  "prod-bs-italian": {
+    "fourthwallProductId": "d0b43842-5a9d-4cd3-bce3-8fb12aac0da5",
+    "imageId": "4c967e08f27aa09fa7bf54270e12ced7",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:19:25.212Z"
+  },
+  "prod-bs-miss-you": {
+    "fourthwallProductId": "304c1068-9a47-408a-be45-7d97d9f2ff91",
+    "imageId": "e5137b2e026124b2615686dfe46bdd67",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:19:45.281Z"
+  },
+  "prod-bs-stay-if": {
+    "fourthwallProductId": "e8e9496e-db5f-4433-8544-0109e80c4e38",
+    "imageId": "b44f76ce6e2a3abea3d889fd3369ffcb",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:20:05.886Z"
+  },
+  "prod-bs-staring": {
+    "fourthwallProductId": "5936353f-0221-4aa5-86f3-3e88a041a085",
+    "imageId": "5be605bb9c65661b5f858fe0875c5d2b",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:20:26.453Z"
+  },
+  "prod-bs-2pm": {
+    "fourthwallProductId": "66dffd61-fd75-4886-933e-f36af07837d4",
+    "imageId": "b38d936988ee73dfa792c2445d929822",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:20:47.297Z"
+  },
+  "prod-bs-wrong-decisions": {
+    "fourthwallProductId": "2b063ef7-7856-4b35-8869-f18b0944faec",
+    "imageId": "5a194400bd91f960651ba83feacb20e3",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:21:08.076Z"
+  },
+  "prod-bs-ignore-price": {
+    "fourthwallProductId": "137c7e74-b862-439c-bc0f-2fb5e5c49ce9",
+    "imageId": "86bcc077400599ca4995a6171b722be4",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-23T23:21:28.647Z"
   }
 }
