@@ -1,270 +1,63 @@
-/**
- * Zero-manual Fourthwall Open API Product Uploader for cold.fax
- * Automatically creates physical back-print tee products from automation/catalog.json
- * without uploading a single PNG by hand.
- *
- * Modes:
- *   node scripts/sync-fourthwall.mjs validate        -> checks catalog.json & local state
- *   node scripts/sync-fourthwall.mjs list-templates  -> prints available blank tee template IDs
- *   node scripts/sync-fourthwall.mjs sync            -> uploads new PNGs & creates products
- *
- * Required GitHub Secrets for live sync:
- *   FOURTHWALL_API_USERNAME  From Fourthwall Dashboard -> Settings -> For Developers
- *   FOURTHWALL_API_PASSWORD  From Fourthwall Dashboard -> Settings -> For Developers
- *
- * Optional GitHub Secrets:
- *   FOURTHWALL_TEMPLATE_ID   Preferred blank heavyweight unisex t-shirt template ID
- *   DISCORD_WEBHOOK_URL      Free Discord webhook for sync notifications
- */
+name: Auto-Sync Products to Fourthwall ($0 API)
 
-import { execFileSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "automation/catalog.json"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Action: sync (upload new tees) or list-templates"
+        type: choice
+        options: ["sync", "list-templates"]
+        default: "sync"
+      dry_run:
+        description: "Preview pending products without calling Fourthwall API"
+        type: boolean
+        default: true
 
-const API_BASE = "https://api.fourthwall.com/open-api/v1.0";
-const CATALOG_PATH = path.resolve("automation/catalog.json");
-const SYNCED_PATH = path.resolve("automation/fourthwall-synced.json");
-const OUT_DIR = path.resolve("automation/out/prints");
-const FONT_PATH = path.resolve("automation/fonts/PTSerif-Bold.ttf");
-const DRY_RUN = process.env.DRY_RUN === "true";
+permissions:
+  contents: write
 
-function loadJson(filePath, fallback) {
-  if (!fs.existsSync(filePath)) return fallback;
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
-}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-function saveJson(filePath, data) {
-  fs.writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-}
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-function requireEnv(name) {
-  const val = process.env[name];
-  if (!val || !val.trim()) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-  return val.trim();
-}
+      - name: Install Python Pillow & fetch PT Serif Bold font
+        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          mkdir -p automation/fonts
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/ptserif/PT_Serif-Web-Bold.ttf" -o automation/fonts/PTSerif-Bold.ttf
 
-function authHeader() {
-  const user = requireEnv("FOURTHWALL_API_USERNAME");
-  const pass = requireEnv("FOURTHWALL_API_PASSWORD");
-  return `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
-}
+      - name: Validate catalog
+        run: node scripts/sync-fourthwall.mjs validate
 
-async function notifyDiscord(message) {
-  const hook = process.env.DISCORD_WEBHOOK_URL;
-  if (!hook || !hook.trim()) return;
-  try {
-    await fetch(hook.trim(), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: message }),
-    });
-  } catch (err) {
-    console.warn("Discord notification skipped:", err.message);
-  }
-}
+      - name: Run Fourthwall Open API sync
+        env:
+          FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
+          FOURTHWALL_API_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
+          FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: node scripts/sync-fourthwall.mjs ${{ inputs.mode || 'sync' }}
 
-async function fwFetch(endpoint, options = {}) {
-  const res = await fetch(`${API_BASE}${endpoint}`, {
-    ...options,
-    headers: {
-      Authorization: authHeader(),
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-  });
-  const text = await res.text();
-  let data = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = { raw: text };
-  }
-  if (!res.ok) {
-    throw new Error(`Fourthwall ${options.method || "GET"} ${endpoint} failed (${res.status}): ${text}`);
-  }
-  return data;
-}
-
-function ensurePngRendered(item) {
-  if (!fs.existsSync(FONT_PATH)) {
-    throw new Error(`Missing font file: ${FONT_PATH}`);
-  }
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  const outPng = path.join(OUT_DIR, `${item.slug}.png`);
-  execFileSync(
-    "python3",
-    [
-      path.resolve("scripts/render-print-png.py"),
-      JSON.stringify(item.print),
-      outPng,
-      FONT_PATH,
-    ],
-    { stdio: "inherit" }
-  );
-  return outPng;
-}
-
-async function uploadArtworkAndGetImageId(pngPath, filename) {
-  const bytes = fs.readFileSync(pngPath);
-  const uploadMeta = await fwFetch("/media/upload-url", {
-    method: "POST",
-    body: JSON.stringify({
-      fileName: filename,
-      contentType: "image/png",
-      size: bytes.length,
-    }),
-  });
-
-  if (!uploadMeta?.uploadUrl || !uploadMeta?.fileUrl) {
-    throw new Error(`Invalid upload-url response: ${JSON.stringify(uploadMeta)}`);
-  }
-
-  const putRes = await fetch(uploadMeta.uploadUrl, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "image/png",
-      "x-goog-content-length-range": `0,${bytes.length}`,
-    },
-    body: bytes,
-  });
-  if (!putRes.ok) {
-    throw new Error(`PUT to pre-signed uploadUrl failed (${putRes.status})`);
-  }
-
-  const registered = await fwFetch("/media/images", {
-    method: "POST",
-    body: JSON.stringify({
-      fileUrl: uploadMeta.fileUrl,
-      width: 3600,
-      height: 4800,
-    }),
-  });
-
-  const imageId = registered?.id || registered?.imageId;
-  if (!imageId) {
-    throw new Error(`Missing imageId in /media/images response: ${JSON.stringify(registered)}`);
-  }
-  return imageId;
-}
-
-async function pickTemplateId(preferredId) {
-  if (preferredId && preferredId.trim()) return preferredId.trim();
-  const all = await listTemplates();
-  const list = all.filter((t) => t.supportsBackendRendering !== false);
-  const tee = list.find(
-    (t) => /heavyweight|oversize|boxy/i.test(t.name || "") && /tee|t-shirt/i.test(t.name || "")
-  );
-  if (!tee?.productId) {
-    throw new Error(
-      `No heavyweight/boxy tee found among ${all.length} templates. Run list-templates and set FOURTHWALL_TEMPLATE_ID.`
-    );
-  }
-  console.log(`Auto-selected template: ${tee.name} (${tee.productId})`);
-  return tee.productId;
-}
-
-async function listTemplates() {
-  const all = [];
-  for (let page = 1; ; page += 1) {
-    const data = await fwFetch(`/product-templates/page/${page}`);
-    const results = data?.results || [];
-    all.push(...results);
-    if (results.length === 0 || all.length >= (data?.total || 0)) return all;
-  }
-}
-
-async function main() {
-  const mode = process.argv[2] || "sync";
-  const catalog = loadJson(CATALOG_PATH, []);
-  const synced = loadJson(SYNCED_PATH, {});
-
-  if (mode === "validate") {
-    if (!Array.isArray(catalog) || catalog.length === 0) {
-      throw new Error("automation/catalog.json is empty.");
-    }
-    const pending = catalog.filter((item) => !synced[item.id]);
-    console.log(`Catalog valid (${catalog.length} products, ${pending.length} pending upload).`);
-    return;
-  }
-
-  if (mode === "list-templates") {
-    for (const t of await listTemplates()) {
-      console.log(`${t.productId} | ${t.brand} | ${t.name} | ${t.basePrice?.amount} ${t.basePrice?.currency}`);
-    }
-    return;
-  }
-
-  const pending = catalog.filter((item) => !synced[item.id]);
-  if (pending.length === 0) {
-    console.log("All catalog products are already synced to Fourthwall.");
-    return;
-  }
-
-  if (DRY_RUN) {
-    console.log(`DRY_RUN=true — would create ${pending.length} Fourthwall products:`);
-    for (const item of pending) {
-      console.log(`  - ${item.id} | ${item.title} | €${item.priceEur}`);
-    }
-    return;
-  }
-
-  const templateId = await pickTemplateId(process.env.FOURTHWALL_TEMPLATE_ID);
-
-  // Deduplicate against live shop product names so re-runs never create duplicates
-  const existingData = await fwFetch("/products");
-  const existingList = Array.isArray(existingData)
-    ? existingData
-    : existingData?.results || existingData?.products || [];
-  const existingNames = new Set(existingList.map((p) => String(p.name || "").toLowerCase().trim()));
-
-  let createdCount = 0;
-  for (const item of pending) {
-    if (existingNames.has(item.title.toLowerCase().trim())) {
-      console.log(`Skipping existing live product: ${item.title}`);
-      synced[item.id] = { skippedExisting: true, syncedAt: new Date().toISOString() };
-      saveJson(SYNCED_PATH, synced);
-      continue;
-    }
-
-    console.log(`Rendering 3600x4800 PNG for ${item.id}...`);
-    const pngPath = ensurePngRendered(item);
-    console.log(`Uploading artwork to Fourthwall media library...`);
-    const imageId = await uploadArtworkAndGetImageId(pngPath, `coldfax-${item.slug}.png`);
-
-    console.log(`Creating product: ${item.title}`);
-    const created = await fwFetch("/products", {
-      method: "POST",
-      body: JSON.stringify({
-        type: "design",
-        name: item.title,
-        description: item.description,
-        productTemplateId: templateId,
-        colors: [item.color === "white" ? "White" : "Black"],
-        regions: [{ region: "back", imageId }],
-      }),
-    });
-
-    synced[item.id] = {
-      fourthwallProductId: created?.productId || null,
-      imageId,
-      templateId,
-      syncedAt: new Date().toISOString(),
-    };
-    saveJson(SYNCED_PATH, synced);
-    createdCount += 1;
-    // Respect Fourthwall's 5/min product creation rate limit
-    await new Promise((r) => setTimeout(r, 13000));
-  }
-
-  await notifyDiscord(
-    `[cold.fax] Fourthwall auto-sync finished: **${createdCount}** new products created.`
-  );
-}
-
-main().catch(async (err) => {
-  console.error(err);
-  await notifyDiscord(`[cold.fax] Fourthwall auto-sync FAILED: ${err.message}`);
-  process.exit(1);
-});
+      - name: Persist synced product IDs
+        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        run: |
+          git config user.name "coldfax-bot"
+          git config user.email "bot@coldfax.shop"
+          git add automation/fourthwall-synced.json
+          git diff --cached --quiet || git commit -m "chore(fourthwall): record auto-uploaded products"
+          git push
