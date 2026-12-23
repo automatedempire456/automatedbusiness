@@ -1,0 +1,104 @@
+[
+  {
+    "id": "reel-01-flirting",
+    "image": "src/assets/images/bestseller_01_flirting_1797975043563.jpg",
+    "caption": "not my fault you took it personally.\n\nlink in bio.",
+    "captionVariants": [
+      "not my fault you took it personally.\n\nlink in bio.",
+      "tag the friend who actually needs this.",
+      "just being polite tbh. link in bio.",
+      "read the back before you say hi.\n\n€26 — link in bio.",
+      "be honest, is this you or your ex?"
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-02-therapist",
+    "image": "src/assets/images/bestseller_02_therapist_1797975043219.jpg",
+    "caption": "and honestly i deserve credit.\n\nlink in bio.",
+    "captionVariants": [
+      "and honestly i deserve credit.\n\nlink in bio.",
+      "send this to someone who definitely talks about you.",
+      "keeping the mental health industry booked.\n\n€26 — link in bio.",
+      "rent free since 2022. link in bio.",
+      "tag the person whose therapist knows your name."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-03-party",
+    "image": "src/assets/images/bestseller_03_party_1797975042819.jpg",
+    "caption": "fair warning.\n\nlink in bio.",
+    "captionVariants": [
+      "fair warning.\n\nlink in bio.",
+      "send this to the friend who says 'just one drink'.",
+      "cancel your sunday plans first.\n\n€26 — link in bio.",
+      "don’t say i didn’t warn you. link in bio.",
+      "tag your worst influence."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-04-wrong",
+    "image": "src/assets/images/bestseller_04_wrong_1797975043801.jpg",
+    "caption": "happened once in 2019.\n\nlink in bio.",
+    "captionVariants": [
+      "happened once in 2019.\n\nlink in bio.",
+      "send this to the most stubborn person you know.",
+      "technically possible. practically zero.\n\n€26 — link in bio.",
+      "still waiting to be proved wrong. link in bio.",
+      "name one time. i’ll wait."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-05-trusts-me",
+    "image": "src/assets/images/bestseller_05_trusts_me_1797975044253.jpg",
+    "caption": "send this to someone brave.\n\nlink in bio.",
+    "captionVariants": [
+      "send this to someone brave.\n\nlink in bio.",
+      "pray for her.\n\n€26 — link in bio.",
+      "the plot twist nobody asked for.",
+      "would you wear this around your girl? link in bio.",
+      "tag a friend who gives terrible advice."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-06-too-much",
+    "image": "src/assets/images/bestseller_06_too_much_1797975043709.jpg",
+    "caption": "not lowering the volume.\n\nlink in bio.",
+    "captionVariants": [
+      "not lowering the volume.\n\nlink in bio.",
+      "send this to someone who refuses to shrink.",
+      "respectfully.\n\n€26 — link in bio.",
+      "less is available elsewhere. link in bio.",
+      "the cleanest reminder you’ll wear all week."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  }
+]

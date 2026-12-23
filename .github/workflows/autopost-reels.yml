@@ -1,0 +1,77 @@
+name: Auto-Post Instagram Reel ($0 Autonomous)
+
+on:
+  schedule:
+    # 2x/day matching high-output competitors (UK + US East Coast peaks)
+    # 14:30 UTC (15:30 CET) and 18:30 UTC (19:30 CET)
+    - cron: "30 14 * * *"
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test queue & video build without posting live"
+        type: boolean
+        default: true
+
+concurrency:
+  group: coldfax-autopost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate config & queue
+        run: node scripts/autopost-instagram.mjs validate
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Build pure static 9:16 MP4 Reel
+        id: build
+        run: node scripts/autopost-instagram.mjs build
+
+      - name: Stage latest.mp4 on public HTTPS (raw.githubusercontent.com)
+        if: inputs.dry_run != true
+        run: |
+          if [ -f automation/out/latest.mp4 ]; then
+            git config user.name "coldfax-bot"
+            git config user.email "bot@coldfax.shop"
+            git add automation/out/latest.mp4
+            git diff --cached --quiet || git commit -m "chore(autopost): stage latest 9:16 reel"
+            git push
+          fi
+
+      - name: Publish to Instagram via Graph API
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          PUBLIC_VIDEO_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/automation/out/latest.mp4
+          PUBLIC_REPO_RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+        run: |
+          if [ "$DRY_RUN" != "true" ]; then sleep 15; fi
+          node scripts/autopost-instagram.mjs publish
+
+      - name: Persist updated queue state
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "coldfax-bot"
+          git config user.email "bot@coldfax.shop"
+          git add automation/queue.json
+          git diff --cached --quiet || git commit -m "chore(autopost): record published reel"
+          git push

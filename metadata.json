@@ -1,0 +1,6 @@
+{
+  "name": "Deadpan",
+  "description": "Studio operativo per lanciare un brand di magliette print-on-demand virali su Instagram e TikTok: archivio frasi, mockup editoriali, piano 14 giorni, bio, setup Printify/Gelato e generatore live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
