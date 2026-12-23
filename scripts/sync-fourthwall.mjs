@@ -232,7 +232,7 @@ async function main() {
   const existingNames = new Set(existingList.map((p) => String(p.name || "").toLowerCase().trim()));
 
   let createdCount = 0;
-  for (const item of pending) {
+  for (const item of pending.slice(0, Number(process.env.SYNC_LIMIT) || pending.length)) {
     if (existingNames.has(item.title.toLowerCase().trim())) {
       console.log(`Skipping existing live product: ${item.title}`);
       synced[item.id] = { skippedExisting: true, syncedAt: new Date().toISOString() };
@@ -269,6 +269,12 @@ async function main() {
     };
     saveJson(SYNCED_PATH, synced);
     createdCount += 1;
+    if (createdCount === 1 && created?.productId) {
+      const p = await fwFetch(`/products/${created.productId}`).catch((e) => ({ error: e.message }));
+      const v = p?.variants || [];
+      console.log("CHECK", JSON.stringify({ name: p?.name, state: p?.state, access: p?.access, error: p?.error,
+        variants: v.length, sample: v.slice(0, 8).map((x) => [x.name, x.unitPrice]), mockup: created.images?.[0]?.url }));
+    }
     // Respect Fourthwall's 5/min product creation rate limit
     await new Promise((r) => setTimeout(r, 13000));
   }
