@@ -127,6 +127,7 @@ export const FourthwallUploadView: React.FC<FourthwallUploadViewProps> = ({
   );
   const [exportMode, setExportMode] = useState<PrintCanvasMode>("artboard");
   const [exportingId, setExportingId] = useState<string | null>(null);
+  const [exportingAll, setExportingAll] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const visibleProducts = useMemo(() => {
@@ -158,6 +159,30 @@ export const FourthwallUploadView: React.FC<FourthwallUploadViewProps> = ({
       onCopy("", "Errore esportazione PNG, riprova.");
     } finally {
       setExportingId(null);
+    }
+  };
+
+  const handleDownloadAllPngs = async () => {
+    if (exportingAll) return;
+    setExportingAll(true);
+    try {
+      for (const product of products) {
+        await downloadProductPrintPng(
+          product.id,
+          getFallbackSpec(product),
+          `coldfax-${product.slug}`,
+          exportMode
+        );
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      onCopy(
+        "",
+        `Tutti i ${products.length} PNG (${exportMode === "artboard" ? "3600×4800" : "ritaglio stretto"}) scaricati`
+      );
+    } catch {
+      onCopy("", "Errore download multiplo PNG, riprova.");
+    } finally {
+      setExportingAll(false);
     }
   };
 
@@ -215,7 +240,7 @@ export const FourthwallUploadView: React.FC<FourthwallUploadViewProps> = ({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    onCopy("", "CSV catalogo (11 prodotti) scaricato");
+    onCopy("", `CSV catalogo (${products.length} prodotti) scaricato`);
   };
 
   const handleCopyAllTextKit = () => {
@@ -225,7 +250,7 @@ export const FourthwallUploadView: React.FC<FourthwallUploadViewProps> = ({
           `${i + 1}. ${p.title}\nPrezzo: ${formatEur(p.priceEur)} | Colore: ${p.colorLabel} | Taglie: ${AVAILABLE_SIZES.join(", ")}\nDescrizione: ${p.description}\nTag: ${buildSeoTags(p)}\nCaption IG: ${p.caption}\nCTA: ${p.ctaComment}\nHashtag: ${p.hashtags.join(" ")}`
       )
       .join("\n\n---\n\n");
-    onCopy(text, "Scheda completa di 11 prodotti copiata");
+    onCopy(text, `Scheda completa di ${products.length} prodotti copiata`);
   };
 
   const handleCopyProductBlock = (p: StoreProduct) => {
@@ -260,8 +285,19 @@ export const FourthwallUploadView: React.FC<FourthwallUploadViewProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
+            disabled={exportingAll}
+            onClick={handleDownloadAllPngs}
+            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-[#111110] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A27] disabled:opacity-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            {exportingAll
+              ? `Download (${products.length})…`
+              : `Scarica tutti i PNG (${products.length})`}
+          </button>
+          <button
+            type="button"
             onClick={handleExportCsv}
-            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-[#111110] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A27]"
+            className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border border-[#111110] bg-white px-4 py-2.5 text-xs font-semibold text-[#111110] transition-colors hover:bg-[#111110] hover:text-white"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Esporta CSV ({products.length})

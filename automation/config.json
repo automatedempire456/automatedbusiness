@@ -2,7 +2,7 @@
   "brand": "cold.fax",
   "mode": "reels",
   "loopQueue": true,
-  "cooldownDays": 2.5,
+  "cooldownDays": 9.5,
   "durationSec": 5,
   "shareToFeed": true,
   "videoWidth": 1080,

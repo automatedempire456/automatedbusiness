@@ -380,10 +380,10 @@ export const ReelsStudioView: React.FC<ReelsStudioViewProps> = ({ onCopy }) => {
       <div className="flex flex-col justify-between gap-4 rounded-md border border-[#E2E2DC] bg-white p-5 sm:flex-row sm:items-center">
         <div className="max-w-xl">
           <h3 className="text-sm font-semibold text-[#111110]">
-            Batch automation (6 pure static 9:16 Reels · {durationSec}s each)
+            Batch automation ({REEL_PRESETS.length} pure static 9:16 Reels · {durationSec}s each)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-[#5C5C57]">
-            Download all 6 clean vertical videos (zero text, zero overlays) + a
+            Download all {REEL_PRESETS.length} clean vertical videos (zero text, zero overlays) + a
             ready schedule CSV to bulk-queue in{" "}
             <strong className="font-medium text-[#111110]">Metricool</strong>,{" "}
             <strong className="font-medium text-[#111110]">Buffer</strong>, or{" "}
@@ -401,7 +401,7 @@ export const ReelsStudioView: React.FC<ReelsStudioViewProps> = ({ onCopy }) => {
             <Download className="h-3.5 w-3.5" />
             {batchStatus
               ? `${batchStatus} (${exportProgress}%)`
-              : `Download all 6 (.${exportExt})`}
+              : `Download all ${REEL_PRESETS.length} (.${exportExt})`}
           </button>
           <button
             type="button"
@@ -752,7 +752,7 @@ export const ReelsStudioView: React.FC<ReelsStudioViewProps> = ({ onCopy }) => {
                   Zero-manual posting setup
                 </dt>
                 <dd className="mt-1 leading-relaxed text-[#5C5C57]">
-                  Download all 6 Reels + Schedule CSV above → upload once to{" "}
+                  Download all {REEL_PRESETS.length} Reels + Schedule CSV above → upload once to{" "}
                   <strong>Metricool</strong> (free, auto-posts IG Reels &
                   TikTok) or <strong>Make.com</strong>.
                 </dd>

@@ -3,8 +3,8 @@
 This suite runs **2×/day** on GitHub's free tier (2,000 free minutes/month — this uses ~20 minutes/month total).
 
 ## What runs automatically
-- **`automation/config.json`** — central settings (`mode: "reels" | "feed"`, `loopQueue: true`, `cooldownDays: 2.5`, `durationSec: 5`, and 4 rotated `hashtagPools`).
-- **`automation/queue.json`** — the 6 verified bestseller tees, each with 5 rotating `captionVariants` (punchline, DM-send/tag hook, bio CTA, direct offer). At 2 posts/day with `cooldownDays: 2.5`, the queue loops nonstop for 6+ months (~360 Reels) without repeating identical captions.
+- **`automation/config.json`** — central settings (`mode: "reels" | "feed"`, `loopQueue: true`, `cooldownDays: 9.5`, `durationSec: 5`, and 4 rotated `hashtagPools`).
+- **`automation/queue.json`** — **20 research-backed viral bestseller tees** (modeled on NOFLTRS, dumbfax.shop, WearCaption & Etsy/TikTok Shop top sellers), each with 5 rotating `captionVariants`. At 2 posts/day with `cooldownDays: 9.5`, each tee repeats only once every 10 days across ~360 Reels/6 months with **400 unique caption + hashtag combos**.
 - **`scripts/autopost-instagram.mjs`** — builds a pure static `1080×1920` H.264 MP4 (`faststart`, silent AAC audio, zero overlays) via FFmpeg, picks the next rotated caption + hashtag pool, and publishes directly through the Instagram Graph API.
 - **`.github/workflows/autopost-reels.yml`** — runs daily at **14:30 UTC (15:30 CET)** and **18:30 UTC (19:30 CET)** with concurrency protection.
 - **`.github/workflows/refresh-meta-token.yml`** — refreshes your 60-day Meta token on the **1st of every month** automatically.
