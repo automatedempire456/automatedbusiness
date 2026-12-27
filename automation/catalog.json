@@ -1,5 +1,144 @@
 [
   {
+    "id": "prod-df-podcast",
+    "slug": "at-first-im-shy-then-im-a-podcast",
+    "title": "at first i’m shy, then i’m a podcast.",
+    "description": "Raw close-up back-print tee inspired by the highest-performing social meme format. Heavyweight matte white cotton with bold black serif ink.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_01_podcast_1798396502003.jpg",
+    "print": {
+      "lines": [
+        "at first i’m shy,",
+        "then i’m a podcast."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-df-pretty",
+    "slug": "are-you-ok-no-but-im-pretty",
+    "title": "are you ok? no, but i’m pretty.",
+    "description": "Two-line Q&A punchline printed crisp in warm cream serif across heavyweight matte black cotton. Built to stop scrolls instantly.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_02_pretty_1798396503170.jpg",
+    "print": {
+      "lines": [
+        "are you ok?",
+        "no, but i’m pretty."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-df-ceo-ghosting",
+    "slug": "ceo-of-ghosting-people-mental-health",
+    "title": "CEO of ghosting people when my mental health is messed up.",
+    "description": "Stacked 5-line bold black serif statement filling the upper back of a heavyweight white boxy tee. Raw smartphone close-up presentation.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg",
+    "print": {
+      "lines": [
+        "CEO of",
+        "ghosting people",
+        "when my",
+        "mental health",
+        "is messed up."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.14
+    }
+  },
+  {
+    "id": "prod-df-ceo-fine",
+    "slug": "ceo-of-saying-im-fine-ruining-evening",
+    "title": "CEO of saying i’m fine then ruining my own evening.",
+    "description": "Stacked 4-line cream serif confession across heavyweight matte black cotton. Built in the same high-performing CEO-of format.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_04_ceo_fine_1798396503354.jpg",
+    "print": {
+      "lines": [
+        "CEO of",
+        "saying i’m fine",
+        "then ruining my",
+        "own evening."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.82,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.15
+    }
+  },
+  {
+    "id": "prod-df-hungry",
+    "slug": "are-you-mad-no-just-hungry-and-tired",
+    "title": "are you mad? no, i’m just hungry and tired.",
+    "description": "Classic 3-line Q&A tee in bold matte black serif on heavyweight white cotton. Universally relatable everyday humor.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_05_hungry_1798396505526.jpg",
+    "print": {
+      "lines": [
+        "are you mad?",
+        "no, i’m just",
+        "hungry and tired."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-df-overshare",
+    "slug": "at-first-im-quiet-then-i-overshare-3-hours",
+    "title": "at first i’m quiet, then i overshare for 3 hours.",
+    "description": "Three-line cream serif print across heavyweight matte black cotton. Companion piece to the viral podcast tee.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/df_style_06_overshare_1798396505420.jpg",
+    "print": {
+      "lines": [
+        "at first i’m quiet,",
+        "then i overshare",
+        "for 3 hours."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
     "id": "prod-bs-flirting",
     "slug": "im-not-flirting-just-hot-and-friendly",
     "title": "I’m not flirting, I’m just hot and friendly.",
@@ -14,6 +153,7 @@
         "I’M JUST HOT",
         "AND FRIENDLY."
       ],
+      "fontStyle": "normal",
       "inkHex": "#EFECE0",
       "scaleX": 0.78,
       "lineHeight": 0.96,
@@ -36,6 +176,7 @@
         "definitely knows",
         "my full name."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.84,
       "lineHeight": 0.98,
@@ -58,6 +199,7 @@
         "if you have plans",
         "tomorrow."
       ],
+      "fontStyle": "normal",
       "inkHex": "#EDE9DC",
       "scaleX": 0.8,
       "lineHeight": 0.98,
@@ -80,6 +222,7 @@
         "but it’s highly",
         "unlikely."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.85,
       "lineHeight": 0.98,
@@ -101,6 +244,7 @@
         "she trusts me.",
         "big mistake."
       ],
+      "fontStyle": "normal",
       "inkHex": "#EDE6D4",
       "scaleX": 0.84,
       "lineHeight": 0.94,
@@ -122,6 +266,7 @@
         "if i’m too much,",
         "go find less."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.86,
       "lineHeight": 0.96,
@@ -144,6 +289,7 @@
         "in love",
         "with me."
       ],
+      "fontStyle": "normal",
       "inkHex": "#ECE7D5",
       "scaleX": 0.85,
       "lineHeight": 0.96,
@@ -167,6 +313,7 @@
         "I DIDN’T WANT",
         "TO COME."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.8,
       "lineHeight": 0.95,
@@ -189,6 +336,7 @@
         "my bad",
         "decisions."
       ],
+      "fontStyle": "normal",
       "inkHex": "#ECE5D2",
       "scaleX": 0.84,
       "lineHeight": 0.96,
@@ -211,6 +359,7 @@
         "this, buy me",
         "a drink."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.84,
       "lineHeight": 0.97,
@@ -232,6 +381,7 @@
         "i don’t drink,",
         "i escalate."
       ],
+      "fontStyle": "normal",
       "inkHex": "#ECE5D2",
       "scaleX": 0.84,
       "lineHeight": 0.95,
@@ -254,6 +404,7 @@
         "explain myself,",
         "just judge me."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.84,
       "lineHeight": 0.97,
@@ -276,6 +427,7 @@
         "i’m explaining",
         "why i’m right."
       ],
+      "fontStyle": "normal",
       "inkHex": "#ECE5D2",
       "scaleX": 0.8,
       "lineHeight": 0.97,
@@ -298,6 +450,7 @@
         "is expensive, illegal,",
         "or italian."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.78,
       "lineHeight": 0.98,
@@ -319,6 +472,7 @@
         "I DON’T",
         "MISS YOU."
       ],
+      "fontStyle": "normal",
       "inkHex": "#EFECE0",
       "scaleX": 0.78,
       "lineHeight": 0.92,
@@ -340,6 +494,7 @@
         "I’LL STAY",
         "IF YOU ASK."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.82,
       "lineHeight": 0.94,
@@ -362,6 +517,7 @@
         "MAYBE YOU’LL GROW",
         "A PERSONALITY."
       ],
+      "fontStyle": "normal",
       "inkHex": "#EFECE0",
       "scaleX": 0.76,
       "lineHeight": 0.95,
@@ -384,6 +540,7 @@
         "talking to me",
         "before 2 pm."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.82,
       "lineHeight": 0.97,
@@ -406,6 +563,7 @@
         "decisions,",
         "great stories."
       ],
+      "fontStyle": "normal",
       "inkHex": "#ECE5D2",
       "scaleX": 0.82,
       "lineHeight": 0.96,
@@ -428,10 +586,288 @@
         "price tag,",
         "i needed this."
       ],
+      "fontStyle": "normal",
       "inkHex": "#141413",
       "scaleX": 0.82,
       "lineHeight": 0.97,
       "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-vitamin-c",
+    "slug": "i-need-vitamin-c-cash",
+    "title": "i need vitamin C (cash)",
+    "description": "Clean two-line money joke in bold cream serif across heavyweight matte black cotton. Short punchline built for instant street reads.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_01_vitamin_c_1797955122405.jpg",
+    "print": {
+      "lines": [
+        "i need vitamin C",
+        "(cash)"
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.84,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-ar-pattern",
+    "slug": "i-dont-have-a-type-i-have-a-pattern",
+    "title": "i don’t have a type. i have a pattern.",
+    "description": "Editorial italic bold serif print on crisp heavyweight white cotton. Dating self-awareness built for high DM share rate.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_02_pattern_1797955123499.jpg",
+    "print": {
+      "lines": [
+        "i don’t have a",
+        "type. i have a",
+        "pattern."
+      ],
+      "fontStyle": "italic",
+      "inkHex": "#141413",
+      "scaleX": 0.86,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.86,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-unavailable",
+    "slug": "emotionally-unavailable-financially-worse",
+    "title": "EMOTIONALLY UNAVAILABLE FINANCIALLY WORSE.",
+    "description": "All-caps cream serif statement printed big across washed charcoal heavyweight cotton. Night-bar candid essential.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_03_unavailable_1797955123868.jpg",
+    "print": {
+      "lines": [
+        "EMOTIONALLY",
+        "UNAVAILABLE",
+        "FINANCIALLY WORSE."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.78,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-allergic",
+    "slug": "im-allergic-to-small-talk-and-being-broke",
+    "title": "i’m allergic to small talk and being broke.",
+    "description": "Matte black serif print on cream heavyweight cotton. European café staple with crisp drop-shoulder drape.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_04_allergic_1797955127419.jpg",
+    "print": {
+      "lines": [
+        "i’m allergic to",
+        "small talk and",
+        "being broke."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-peaked",
+    "slug": "i-peaked-in-my-own-head",
+    "title": "i peaked in my own head.",
+    "description": "Large italic cream serif lettering across heavyweight matte black cotton. Short, sharp, zero filler.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_05_peaked_1797955126239.jpg",
+    "print": {
+      "lines": [
+        "i peaked in",
+        "my own head."
+      ],
+      "fontStyle": "italic",
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.86,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.19
+    }
+  },
+  {
+    "id": "prod-ar-deposits",
+    "slug": "currently-accepting-deposits",
+    "title": "currently accepting deposits.",
+    "description": "Oversized stacked black serif typography on crisp heavyweight white cotton. Zero chest logo, full back statement.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/viral_06_deposits_1797955128092.jpg",
+    "print": {
+      "lines": [
+        "currently",
+        "accepting",
+        "deposits."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-polite",
+    "slug": "i-only-regret-the-people-i-was-polite-to",
+    "title": "i only regret the people i was polite to.",
+    "description": "Crisp cream serif ink on washed charcoal heavyweight cotton. Sharp everyday street statement.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/dryfax_post_01_black_1797947302990.jpg",
+    "print": {
+      "lines": [
+        "i only regret",
+        "the people i was",
+        "polite to."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.82,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-perceived",
+    "slug": "nothing-personal-i-just-dont-like-being-perceived-today",
+    "title": "nothing personal, i just don’t like being perceived today.",
+    "description": "Four-line stacked matte black serif back print on heavyweight crisp white cotton.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/dryfax_post_02_white_1797947304287.jpg",
+    "print": {
+      "lines": [
+        "nothing personal,",
+        "i just don’t like",
+        "being perceived",
+        "today."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.96,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.15
+    }
+  },
+  {
+    "id": "prod-ar-flaw",
+    "slug": "my-biggest-flaw-is-how-right-i-end-up-being",
+    "title": "MY BIGGEST FLAW IS HOW RIGHT I END UP BEING",
+    "description": "Regenerated typo-free pub edition: bold italic cream serif across washed charcoal heavyweight cotton.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/classic_03_biggest_flaw_1798396348270.jpg",
+    "print": {
+      "lines": [
+        "MY BIGGEST",
+        "FLAW IS HOW",
+        "RIGHT I END",
+        "UP BEING"
+      ],
+      "fontStyle": "italic",
+      "inkHex": "#ECE5D2",
+      "scaleX": 0.8,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.15
+    }
+  },
+  {
+    "id": "prod-ar-convince",
+    "slug": "im-not-hard-to-get-im-hard-to-convince",
+    "title": "i’m not hard to get, i’m hard to convince.",
+    "description": "Bold three-line matte black serif print on warm off-white cream heavyweight cotton.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/dryfax_post_04_white_1797947304959.jpg",
+    "print": {
+      "lines": [
+        "i’m not hard",
+        "to get, i’m hard",
+        "to convince."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#141413",
+      "scaleX": 0.82,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
+      "artboardTopRatio": 0.16
+    }
+  },
+  {
+    "id": "prod-ar-unedited",
+    "slug": "everybody-asks-how-im-doing-nobody-wants-the-unedited-answer",
+    "title": "EVERYBODY ASKS HOW I’M DOING, NOBODY WANTS THE UNEDITED ANSWER.",
+    "description": "Bold all-caps four-line statement printed crisp in cream serif on matte black cotton.",
+    "color": "black",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/dryfax_post_05_black_1797947304932.jpg",
+    "print": {
+      "lines": [
+        "EVERYBODY ASKS",
+        "HOW I’M DOING,",
+        "NOBODY WANTS THE",
+        "UNEDITED ANSWER."
+      ],
+      "fontStyle": "normal",
+      "inkHex": "#EFECE0",
+      "scaleX": 0.76,
+      "lineHeight": 0.95,
+      "artboardWidthRatio": 0.9,
+      "artboardTopRatio": 0.15
+    }
+  },
+  {
+    "id": "prod-ar-lighting",
+    "slug": "im-running-on-quiet-panic-and-decent-lighting",
+    "title": "i’m running on quiet panic and decent lighting.",
+    "description": "Crisp italic bold black serif back print on heavyweight matte white cotton.",
+    "color": "white",
+    "priceEur": 26,
+    "compareAtEur": 34,
+    "image": "src/assets/images/dryfax_post_06_white_1797947304288.jpg",
+    "print": {
+      "lines": [
+        "i’m running on",
+        "quiet panic and",
+        "decent lighting."
+      ],
+      "fontStyle": "italic",
+      "inkHex": "#141413",
+      "scaleX": 0.84,
+      "lineHeight": 0.97,
+      "artboardWidthRatio": 0.88,
       "artboardTopRatio": 0.16
     }
   }

@@ -354,7 +354,7 @@ export const StoreView: React.FC<StoreViewProps> = ({
           <div className="flex items-baseline justify-between gap-4 py-4">
             <div>
               <h3 className="text-sm font-semibold text-[#111110]">
-                2. Carica le 6 maglie su Fourthwall (€26 / $25.99)
+                2. Carica tutte le {products.length} maglie su Fourthwall (€26 / $25.99)
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#5C5C57]">
                 Usa la scheda Upload rapido con i PNG trasparenti 3600×4800 e le

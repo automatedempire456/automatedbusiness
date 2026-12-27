@@ -1,5 +1,113 @@
 [
   {
+    "id": "reel-df-01-podcast",
+    "image": "src/assets/images/df_style_01_podcast_1798396502003.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "Tag the quiet friend who turns into a podcast.\n\nLink in bio. #memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "Honestly accurate. Link in bio.\n\n#memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-df-02-pretty",
+    "image": "src/assets/images/df_style_02_pretty_1798396503170.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "Send this to someone who needs it.\n\nLink in bio. #memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "At least we got one thing right. Link in bio.\n\n#memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-df-03-ceo-ghosting",
+    "image": "src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "Nothing personal, just disappearing for 3 weeks.\n\nLink in bio. #memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "Tag who actually does this. Link in bio.\n\n#memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-df-04-ceo-fine",
+    "image": "src/assets/images/df_style_04_ceo_fine_1798396503354.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "Definitely not fine. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "Send this to the friend who says 'no it’s fine'.\n\nLink in bio. #memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-df-05-hungry",
+    "image": "src/assets/images/df_style_05_hungry_1798396505526.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "Feed me first then ask again.\n\nLink in bio. #memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "Tag your hangry friend. Link in bio.\n\n#memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-df-06-overshare",
+    "image": "src/assets/images/df_style_06_overshare_1798396505420.jpg",
+    "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+    "captionVariants": [
+      "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#relatable #memes #humor",
+      "You get 10 minutes of silence then my entire lore.\n\nLink in bio. #memes #relatable #funny",
+      "Shirt is now available. Link in bio.\n\n#funny #relatable #coldfax",
+      "Send this to your favorite yapper. Link in bio.\n\n#memes #relatable #funny"
+    ],
+    "firstComment": "Shirt is now available. Link in bio.",
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
     "id": "reel-01-flirting",
     "image": "src/assets/images/bestseller_01_flirting_1797975043563.jpg",
     "caption": "not my fault you took it personally.\n\nlink in bio.",
@@ -332,6 +440,210 @@
       "€26 so you don’t even have to ignore it.\n\nlink in bio.",
       "girl math approved. link in bio.",
       "tag who always says 'just treat yourself'."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-21-vitamin-c",
+    "image": "src/assets/images/viral_01_vitamin_c_1797955122405.jpg",
+    "caption": "doctor’s orders.\n\nlink in bio.",
+    "captionVariants": [
+      "doctor’s orders.\n\nlink in bio.",
+      "send this to whoever owes you money.",
+      "daily requirement.\n\n€26 — link in bio.",
+      "feeling low on vitamin C. link in bio.",
+      "tag the friend who needs a prescription."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-22-pattern",
+    "image": "src/assets/images/viral_02_pattern_1797955123499.jpg",
+    "caption": "and i refuse to break it.\n\nlink in bio.",
+    "captionVariants": [
+      "and i refuse to break it.\n\nlink in bio.",
+      "send this to your friend with questionable taste.",
+      "strictly consistent.\n\n€26 — link in bio.",
+      "it’s called brand loyalty. link in bio.",
+      "be honest, what’s your pattern?"
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-23-unavailable",
+    "image": "src/assets/images/viral_03_unavailable_1797955123868.jpg",
+    "caption": "honesty is free at least.\n\nlink in bio.",
+    "captionVariants": [
+      "honesty is free at least.\n\nlink in bio.",
+      "full disclosure before you buy me a drink.",
+      "transparency matters.\n\n€26 — link in bio.",
+      "both things can be true. link in bio.",
+      "tag a friend who needs this disclaimer."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-24-allergic",
+    "image": "src/assets/images/viral_04_allergic_1797955127419.jpg",
+    "caption": "please don’t ask how work is going.\n\nlink in bio.",
+    "captionVariants": [
+      "please don’t ask how work is going.\n\nlink in bio.",
+      "skip the weather talk.",
+      "serious medical condition.\n\n€26 — link in bio.",
+      "official cafe uniform. link in bio.",
+      "tag someone who hates small talk."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-25-peaked",
+    "image": "src/assets/images/viral_05_peaked_1797955126239.jpg",
+    "caption": "unmatched internally.\n\nlink in bio.",
+    "captionVariants": [
+      "unmatched internally.\n\nlink in bio.",
+      "trust me it was legendary.",
+      "main character energy.\n\n€26 — link in bio.",
+      "still living off that run. link in bio.",
+      "send this to your most delusional friend."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-26-deposits",
+    "image": "src/assets/images/viral_06_deposits_1797955128092.jpg",
+    "caption": "no refunds.\n\nlink in bio.",
+    "captionVariants": [
+      "no refunds.\n\nlink in bio.",
+      "serious inquiries only.",
+      "open for business.\n\n€26 — link in bio.",
+      "direct transfers preferred. link in bio.",
+      "tag who needs to pay up."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-27-polite",
+    "image": "src/assets/images/dryfax_post_01_black_1797947302990.jpg",
+    "caption": "won’t make that mistake twice.\n\nlink in bio.",
+    "captionVariants": [
+      "won’t make that mistake twice.\n\nlink in bio.",
+      "character development.",
+      "lessons learned the quiet way.\n\n€26 — link in bio.",
+      "zero free passes left. link in bio.",
+      "send this to someone who’s too nice."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-28-perceived",
+    "image": "src/assets/images/dryfax_post_02_white_1797947304287.jpg",
+    "caption": "pretend i’m not here.\n\nlink in bio.",
+    "captionVariants": [
+      "pretend i’m not here.\n\nlink in bio.",
+      "do not make eye contact.",
+      "low battery edition.\n\n€26 — link in bio.",
+      "running errands in peace. link in bio.",
+      "tag your favorite introvert."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-29-flaw",
+    "image": "src/assets/images/classic_03_biggest_flaw_1798396348270.jpg",
+    "caption": "hate when that happens.\n\nlink in bio.",
+    "captionVariants": [
+      "hate when that happens.\n\nlink in bio.",
+      "tried being wrong once. hated it.",
+      "humble as always.\n\n€26 — link in bio.",
+      "just check the receipts. link in bio.",
+      "send this to the friend who always says 'i told you so'."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-30-convince",
+    "image": "src/assets/images/dryfax_post_04_white_1797947304959.jpg",
+    "caption": "bring a better pitch.\n\nlink in bio.",
+    "captionVariants": [
+      "bring a better pitch.\n\nlink in bio.",
+      "there is a difference.",
+      "standards stay high.\n\n€26 — link in bio.",
+      "not asking for much. link in bio.",
+      "tag someone who refuses to settle."
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-31-unedited",
+    "image": "src/assets/images/dryfax_post_05_black_1797947304932.jpg",
+    "caption": "just say 'good' and keep walking.\n\nlink in bio.",
+    "captionVariants": [
+      "just say 'good' and keep walking.\n\nlink in bio.",
+      "so i just say 'living the dream.'",
+      "skip the follow-up question.\n\n€26 — link in bio.",
+      "protecting the vibe. link in bio.",
+      "be honest, when’s the last time you told the truth?"
+    ],
+    "durationSec": 5,
+    "posted": false,
+    "postCount": 0,
+    "postedAt": null,
+    "igMediaId": null
+  },
+  {
+    "id": "reel-32-lighting",
+    "image": "src/assets/images/dryfax_post_06_white_1797947304288.jpg",
+    "caption": "doing surprisingly well honestly.\n\nlink in bio.",
+    "captionVariants": [
+      "doing surprisingly well honestly.\n\nlink in bio.",
+      "fake it till golden hour hits.",
+      "daily survival kit.\n\n€26 — link in bio.",
+      "looks calm from behind. link in bio.",
+      "send this to whoever looks way more put-together than they are."
     ],
     "durationSec": 5,
     "posted": false,

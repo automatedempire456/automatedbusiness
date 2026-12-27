@@ -26,6 +26,7 @@ const CATALOG_PATH = path.resolve("automation/catalog.json");
 const SYNCED_PATH = path.resolve("automation/fourthwall-synced.json");
 const OUT_DIR = path.resolve("automation/out/prints");
 const FONT_PATH = path.resolve("automation/fonts/PTSerif-Bold.ttf");
+const FONT_ITALIC_PATH = path.resolve("automation/fonts/PTSerif-BoldItalic.ttf");
 const DRY_RUN = process.env.DRY_RUN === "true";
 
 function loadJson(filePath, fallback) {
@@ -88,8 +89,12 @@ async function fwFetch(endpoint, options = {}) {
 }
 
 function ensurePngRendered(item) {
-  if (!fs.existsSync(FONT_PATH)) {
-    throw new Error(`Missing font file: ${FONT_PATH}`);
+  const chosenFont =
+    item.print?.fontStyle === "italic" && fs.existsSync(FONT_ITALIC_PATH)
+      ? FONT_ITALIC_PATH
+      : FONT_PATH;
+  if (!fs.existsSync(chosenFont)) {
+    throw new Error(`Missing font file: ${chosenFont}`);
   }
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const outPng = path.join(OUT_DIR, `${item.slug}.png`);
@@ -99,7 +104,7 @@ function ensurePngRendered(item) {
       path.resolve("scripts/render-print-png.py"),
       JSON.stringify(item.print),
       outPng,
-      FONT_PATH,
+      chosenFont,
     ],
     { stdio: "inherit" }
   );

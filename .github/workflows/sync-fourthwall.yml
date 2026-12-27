@@ -34,12 +34,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Python Pillow & fetch PT Serif Bold font
+      - name: Install Python Pillow & fetch PT Serif Bold fonts
         if: inputs.mode != 'list-templates' && inputs.dry_run != true
         run: |
           sudo apt-get update && sudo apt-get install -y python3-pil
           mkdir -p automation/fonts
           curl -fsSL "https://github.com/google/fonts/raw/main/ofl/ptserif/PT_Serif-Web-Bold.ttf" -o automation/fonts/PTSerif-Bold.ttf
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/ptserif/PT_Serif-Web-BoldItalic.ttf" -o automation/fonts/PTSerif-BoldItalic.ttf
 
       - name: Validate catalog
         run: node scripts/sync-fourthwall.mjs validate

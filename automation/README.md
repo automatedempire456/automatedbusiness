@@ -3,9 +3,9 @@
 This suite runs **2×/day** on GitHub's free tier (2,000 free minutes/month — this uses ~20 minutes/month total).
 
 ## What runs automatically
-- **`automation/config.json`** — central settings (`mode: "reels" | "feed"`, `loopQueue: true`, `cooldownDays: 9.5`, `durationSec: 5`, and 4 rotated `hashtagPools`).
-- **`automation/queue.json`** — **20 research-backed viral bestseller tees** (modeled on NOFLTRS, dumbfax.shop, WearCaption & Etsy/TikTok Shop top sellers), each with 5 rotating `captionVariants`. At 2 posts/day with `cooldownDays: 9.5`, each tee repeats only once every 10 days across ~360 Reels/6 months with **400 unique caption + hashtag combos**.
-- **`scripts/autopost-instagram.mjs`** — builds a pure static `1080×1920` H.264 MP4 (`faststart`, silent AAC audio, zero overlays) via FFmpeg, picks the next rotated caption + hashtag pool, and publishes directly through the Instagram Graph API.
+- **`automation/config.json`** — central settings (`mode: "reels" | "feed"`, `loopQueue: true`, `cooldownDays: 18.5`, `durationSec: 5`, and 4 tight 3-tag `hashtagPools` led by `#memes #relatable #funny`).
+- **`automation/queue.json`** — all **38 spotless tee designs** (led by 6 raw close-up `@dumbbfax`-style viral tees + 20 viral bestsellers + 12 archive tees), each with 5 rotating `captionVariants`. At 2 posts/day with `cooldownDays: 18.5`, each tee repeats only once every 19 days.
+- **`scripts/autopost-instagram.mjs`** — builds a pure static `1080×1920` H.264 MP4 (`faststart`, silent AAC audio, zero overlays) via FFmpeg, publishes via the Instagram Graph API, and automatically posts `firstComment` (`"Shirt is now available. Link in bio."`) right after publishing (pinning requires 1 manual tap in the IG app because Meta's API has no pin flag).
 - **`.github/workflows/autopost-reels.yml`** — runs daily at **14:30 UTC (15:30 CET)** and **18:30 UTC (19:30 CET)** with concurrency protection.
 - **`.github/workflows/refresh-meta-token.yml`** — refreshes your 60-day Meta token on the **1st of every month** automatically.
 - **`.github/workflows/sync-fourthwall.yml`** — zero-manual **Fourthwall Open API** uploader (`automation/catalog.json` → renders `3600×4800` transparent PNGs → uploads & creates back-print products automatically).
@@ -27,7 +27,7 @@ This suite runs **2×/day** on GitHub's free tier (2,000 free minutes/month — 
    - `META_APP_ID` / `META_APP_SECRET` / `GH_PAT` *(for monthly Meta token auto-refresh)*
    - `DISCORD_WEBHOOK_URL` *(optional free Discord webhook for post/sync/error pings)*
 6. **Run both workflows once:**
-   - **Actions → Auto-Sync Products to Fourthwall ($0 API)** → test with `dry_run=true`, then run with `dry_run=false` to auto-create all 20 tees on your store.
+   - **Actions → Auto-Sync Products to Fourthwall ($0 API)** → test with `dry_run=true`, then run with `dry_run=false` to auto-create all 38 tees on your store.
    - **Actions → Auto-Post Instagram Reel ($0 Autonomous)** → test with `dry_run=true`, then run with `dry_run=false`.
 
 ## How to add new tees later

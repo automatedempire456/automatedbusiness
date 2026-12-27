@@ -267,7 +267,12 @@ async function main() {
 
   if (DRY_RUN) {
     console.log("DRY_RUN=true — skipping live Instagram API call.");
-    console.log("Would publish:", { id: item.id, format: postFormat, caption: captionToPost });
+    console.log("Would publish:", {
+      id: item.id,
+      format: postFormat,
+      caption: captionToPost,
+      firstComment: item.firstComment || null,
+    });
     return;
   }
 
@@ -313,6 +318,18 @@ async function main() {
 
   const mediaId = String(published.id || "");
   console.log(`Published Instagram ${postFormat.toUpperCase()} ID: ${mediaId}`);
+
+  if (item.firstComment && String(item.firstComment).trim()) {
+    try {
+      const commentRes = await graphPost(`${mediaId}/comments`, {
+        message: String(item.firstComment).trim(),
+        access_token: accessToken,
+      });
+      console.log(`Posted first comment ID: ${commentRes.id || "ok"}`);
+    } catch (err) {
+      console.warn("First comment skipped (non-fatal):", err.message);
+    }
+  }
 
   queue[index] = {
     ...item,

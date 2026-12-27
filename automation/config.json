@@ -2,16 +2,16 @@
   "brand": "cold.fax",
   "mode": "reels",
   "loopQueue": true,
-  "cooldownDays": 9.5,
+  "cooldownDays": 18.5,
   "durationSec": 5,
   "shareToFeed": true,
   "videoWidth": 1080,
   "videoHeight": 1920,
   "fps": 30,
   "hashtagPools": [
-    "#coldfax #backprinttee #heavyweighttee #streetwear #funnyshirt",
-    "#coldfax #graphictshirt #relatable #minimalstreetwear #fitcheck",
-    "#coldfax #statementtee #boxytee #outfitinspo #unhingedhumor",
-    "#coldfax #dailyfit #menswear #womensstreetwear #shopsmall"
+    "#memes #relatable #funny",
+    "#relatable #memes #humor",
+    "#funny #relatable #coldfax",
+    "#memes #funny #streetwear"
   ]
 }
