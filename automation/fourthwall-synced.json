@@ -118,5 +118,109 @@
     "imageId": "86bcc077400599ca4995a6171b722be4",
     "templateId": "pro_8be1acca2fe7403f89",
     "syncedAt": "2026-12-23T23:21:28.647Z"
+  },
+  "prod-df-podcast": {
+    "fourthwallProductId": "73ff4378-d0b1-465e-b76d-4287e98d5844",
+    "imageId": "9c523871e89d7a3059e9748eac8a21fd",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:39:24.727Z"
+  },
+  "prod-df-pretty": {
+    "fourthwallProductId": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5",
+    "imageId": "ffe4be24be416a17ade96f8da883ff9e",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:39:44.296Z"
+  },
+  "prod-df-ceo-ghosting": {
+    "fourthwallProductId": "098892e8-4fb1-467d-b689-3fcae24001d9",
+    "imageId": "2bfa20b48fe2ab9bddc7052e9e6773f2",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:40:04.373Z"
+  },
+  "prod-df-ceo-fine": {
+    "fourthwallProductId": "b189188f-f4f2-44a5-9f49-d5b2fa4996ff",
+    "imageId": "9d4171587279755518f9ae6700760d91",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:40:24.263Z"
+  },
+  "prod-df-hungry": {
+    "fourthwallProductId": "99bfd049-3e28-491a-b50e-1e7e4479e8cf",
+    "imageId": "2b9b5341fe2c8331cf96f59ece88e8f9",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:40:44.021Z"
+  },
+  "prod-df-overshare": {
+    "fourthwallProductId": "c89c710a-eaac-4e31-a591-8033af58a60e",
+    "imageId": "3fb8eb22e6183067164d4d9f46575ef5",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:41:03.724Z"
+  },
+  "prod-ar-vitamin-c": {
+    "skippedExisting": true,
+    "syncedAt": "2026-12-27T18:41:16.735Z"
+  },
+  "prod-ar-pattern": {
+    "fourthwallProductId": "ad507ab2-b05b-4517-84af-bf894253a123",
+    "imageId": "7ab9f7d646272135f86f3490db9ebc73",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:41:23.697Z"
+  },
+  "prod-ar-unavailable": {
+    "fourthwallProductId": "aa7d6ca4-ab11-49e0-abc8-4a92968e8364",
+    "imageId": "cf2677fbf71f853cf17aaea02e38ef21",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:41:43.488Z"
+  },
+  "prod-ar-allergic": {
+    "fourthwallProductId": "02fd6de5-5acb-479c-834d-744c8f80a297",
+    "imageId": "adb2f37b404a0e2168b06ec7cee40fbc",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:42:03.388Z"
+  },
+  "prod-ar-peaked": {
+    "fourthwallProductId": "4258f913-a8fa-4336-8d40-06ede9d78b5b",
+    "imageId": "c46a6f909d67e99dcca2abee5d8790b3",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:42:23.329Z"
+  },
+  "prod-ar-deposits": {
+    "skippedExisting": true,
+    "syncedAt": "2026-12-27T18:42:36.339Z"
+  },
+  "prod-ar-polite": {
+    "fourthwallProductId": "9707e246-2113-4fdc-8da9-6e7a105b50fe",
+    "imageId": "6b83394c3f02791c46220ea7b7de2d04",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:42:43.084Z"
+  },
+  "prod-ar-perceived": {
+    "fourthwallProductId": "0ab8ebd8-1b50-46c6-9d43-de7e0cbf0952",
+    "imageId": "154d5ca6807dec6a0ccb32b5bdfbbee6",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:43:03.005Z"
+  },
+  "prod-ar-flaw": {
+    "fourthwallProductId": "d6a007d1-043f-43fb-bf72-06b92b3f5156",
+    "imageId": "b5dd6858f1afcace58df754a36c940bb",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:43:24.358Z"
+  },
+  "prod-ar-convince": {
+    "fourthwallProductId": "c723d051-e199-4636-82b1-6b7cd3f29108",
+    "imageId": "ba9067e86844a08d3bb494a138b2f910",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:43:44.166Z"
+  },
+  "prod-ar-unedited": {
+    "fourthwallProductId": "b104143b-e0e2-4382-82f7-b6de40bb874d",
+    "imageId": "3421f6f3d0af40bdbf92806defb7e2d9",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:44:04.078Z"
+  },
+  "prod-ar-lighting": {
+    "fourthwallProductId": "a98589b4-7ac3-483a-b6f5-10305ce26037",
+    "imageId": "27ef9e8591eab79cd9be63c6e3eded24",
+    "templateId": "pro_8be1acca2fe7403f89",
+    "syncedAt": "2026-12-27T18:44:24.222Z"
   }
 }
