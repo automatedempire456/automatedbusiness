@@ -1,0 +1,50 @@
+name: Weekly Competitor Monitor ($0)
+
+on:
+  schedule:
+    # Mondays at 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: coldfax-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Read public storefronts and write the brief
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+        run: node scripts/monitor-competitors.mjs
+
+      - name: Top up and rescore the concept backlog
+        run: node scripts/generate-backlog.mjs generate
+
+      - name: Show the brief in the run summary
+        run: cat automation/competitors/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "coldfax-bot"
+          git config user.email "bot@coldfax.shop"
+          git add automation/competitors automation/backlog.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(monitor): weekly competitor brief"
+          git pull --rebase
+          git push

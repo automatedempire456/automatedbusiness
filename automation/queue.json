@@ -2,6 +2,10 @@
   {
     "id": "reel-df-01-podcast",
     "image": "src/assets/images/df_style_01_podcast_1798396502003.jpg",
+    "textSpan": [
+      105,
+      828
+    ],
     "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
     "captionVariants": [
       "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
@@ -38,6 +42,10 @@
   {
     "id": "reel-df-03-ceo-ghosting",
     "image": "src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg",
+    "textSpan": [
+      165,
+      772
+    ],
     "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
     "captionVariants": [
       "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
@@ -92,6 +100,10 @@
   {
     "id": "reel-df-06-overshare",
     "image": "src/assets/images/df_style_06_overshare_1798396505420.jpg",
+    "textSpan": [
+      130,
+      780
+    ],
     "caption": "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
     "captionVariants": [
       "Shirt is now available. Link in bio.\n\n#memes #relatable #funny",
@@ -110,6 +122,10 @@
   {
     "id": "reel-01-flirting",
     "image": "src/assets/images/bestseller_01_flirting_1797975043563.jpg",
+    "textSpan": [
+      160,
+      803
+    ],
     "caption": "not my fault you took it personally.\n\nlink in bio.",
     "captionVariants": [
       "not my fault you took it personally.\n\nlink in bio.",
@@ -127,6 +143,10 @@
   {
     "id": "reel-02-therapist",
     "image": "src/assets/images/bestseller_02_therapist_1797975043219.jpg",
+    "textSpan": [
+      148,
+      790
+    ],
     "caption": "and honestly i deserve credit.\n\nlink in bio.",
     "captionVariants": [
       "and honestly i deserve credit.\n\nlink in bio.",
@@ -450,6 +470,10 @@
   {
     "id": "reel-21-vitamin-c",
     "image": "src/assets/images/viral_01_vitamin_c_1797955122405.jpg",
+    "textSpan": [
+      125,
+      792
+    ],
     "caption": "doctor’s orders.\n\nlink in bio.",
     "captionVariants": [
       "doctor’s orders.\n\nlink in bio.",
@@ -501,6 +525,10 @@
   {
     "id": "reel-24-allergic",
     "image": "src/assets/images/viral_04_allergic_1797955127419.jpg",
+    "textSpan": [
+      150,
+      782
+    ],
     "caption": "please don’t ask how work is going.\n\nlink in bio.",
     "captionVariants": [
       "please don’t ask how work is going.\n\nlink in bio.",
@@ -518,6 +546,10 @@
   {
     "id": "reel-25-peaked",
     "image": "src/assets/images/viral_05_peaked_1797955126239.jpg",
+    "textSpan": [
+      148,
+      780
+    ],
     "caption": "unmatched internally.\n\nlink in bio.",
     "captionVariants": [
       "unmatched internally.\n\nlink in bio.",
@@ -535,6 +567,10 @@
   {
     "id": "reel-26-deposits",
     "image": "src/assets/images/viral_06_deposits_1797955128092.jpg",
+    "textSpan": [
+      195,
+      765
+    ],
     "caption": "no refunds.\n\nlink in bio.",
     "captionVariants": [
       "no refunds.\n\nlink in bio.",
@@ -552,6 +588,10 @@
   {
     "id": "reel-27-polite",
     "image": "src/assets/images/dryfax_post_01_black_1797947302990.jpg",
+    "textSpan": [
+      110,
+      798
+    ],
     "caption": "won’t make that mistake twice.\n\nlink in bio.",
     "captionVariants": [
       "won’t make that mistake twice.\n\nlink in bio.",
@@ -569,6 +609,10 @@
   {
     "id": "reel-28-perceived",
     "image": "src/assets/images/dryfax_post_02_white_1797947304287.jpg",
+    "textSpan": [
+      132,
+      817
+    ],
     "caption": "pretend i’m not here.\n\nlink in bio.",
     "captionVariants": [
       "pretend i’m not here.\n\nlink in bio.",
@@ -603,6 +647,10 @@
   {
     "id": "reel-30-convince",
     "image": "src/assets/images/dryfax_post_04_white_1797947304959.jpg",
+    "textSpan": [
+      163,
+      768
+    ],
     "caption": "bring a better pitch.\n\nlink in bio.",
     "captionVariants": [
       "bring a better pitch.\n\nlink in bio.",
@@ -637,6 +685,10 @@
   {
     "id": "reel-32-lighting",
     "image": "src/assets/images/dryfax_post_06_white_1797947304288.jpg",
+    "textSpan": [
+      115,
+      820
+    ],
     "caption": "doing surprisingly well honestly.\n\nlink in bio.",
     "captionVariants": [
       "doing surprisingly well honestly.\n\nlink in bio.",

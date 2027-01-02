@@ -1,0 +1,526 @@
+{
+  "concepts": [
+    {
+      "id": "prod-bl-at-first-im-calm-then-im-a-9-minute-voic",
+      "slug": "at-first-im-calm-then-im-a-9-minute-voice-note",
+      "title": "at first i’m calm, then i’m a 9 minute voice note.",
+      "template": "at_first",
+      "color": "black",
+      "lines": [
+        "at first i’m calm,",
+        "then i’m a 9 minute",
+        "voice note."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 24,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-are-you-lost-no-just-dramatic",
+      "slug": "are-you-lost-no-just-dramatic",
+      "title": "are you lost? no, just dramatic.",
+      "template": "qa",
+      "color": "white",
+      "lines": [
+        "are you lost?",
+        "no, just dramatic."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 93,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 23,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-saying-one-drink-and-meaning-it-s",
+      "slug": "ceo-of-saying-one-drink-and-meaning-it-spiritually",
+      "title": "CEO of saying one drink and meaning it spiritually.",
+      "template": "ceo_of",
+      "color": "black",
+      "lines": [
+        "CEO of",
+        "saying one drink",
+        "and meaning it",
+        "spiritually."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 23,
+        "wordCount": 20,
+        "shareTrigger": 23,
+        "colorFit": 10,
+        "originality": 8
+      }
+    },
+    {
+      "id": "prod-bl-trust-me-im-guessing",
+      "slug": "trust-me-im-guessing",
+      "title": "trust me, i’m guessing.",
+      "template": "short_warning",
+      "color": "white",
+      "lines": [
+        "trust me,",
+        "i’m guessing."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 89,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-are-you-late-no-im-anticipated",
+      "slug": "are-you-late-no-im-anticipated",
+      "title": "are you late? no, i’m anticipated.",
+      "template": "qa",
+      "color": "black",
+      "lines": [
+        "are you late?",
+        "no, i’m anticipated."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 96,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 28,
+        "colorFit": 10,
+        "originality": 8
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-typing-a-paragraph-then-sending-o",
+      "slug": "ceo-of-typing-a-paragraph-then-sending-ok",
+      "title": "CEO of typing a paragraph then sending ok.",
+      "template": "ceo_of",
+      "color": "white",
+      "lines": [
+        "CEO of",
+        "typing a paragraph",
+        "then sending ok."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 82,
+      "scoreBreakdown": {
+        "readability": 29,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 8
+      }
+    },
+    {
+      "id": "prod-bl-bad-influence-good-company",
+      "slug": "bad-influence-good-company",
+      "title": "bad influence. good company.",
+      "template": "short_warning",
+      "color": "black",
+      "lines": [
+        "bad influence.",
+        "good company."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-at-first-im-polite-then-im-a-press-confe",
+      "slug": "at-first-im-polite-then-im-a-press-conference",
+      "title": "at first i’m polite, then i’m a press conference.",
+      "template": "at_first",
+      "color": "white",
+      "lines": [
+        "at first i’m polite,",
+        "then i’m a press",
+        "conference."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 25,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-checking-my-bank-app-with-one-eye",
+      "slug": "ceo-of-checking-my-bank-app-with-one-eye-closed",
+      "title": "CEO of checking my bank app with one eye closed.",
+      "template": "ceo_of",
+      "color": "black",
+      "lines": [
+        "CEO of",
+        "checking my bank app",
+        "with one eye closed."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 25,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-your-ex-would-hate-me",
+      "slug": "your-ex-would-hate-me",
+      "title": "your ex would hate me.",
+      "template": "short_warning",
+      "color": "white",
+      "lines": [
+        "your ex would",
+        "hate me."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 97,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 28,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-at-first-im-mysterious-then-im-the-whole",
+      "slug": "at-first-im-mysterious-then-im-the-whole-group-chat",
+      "title": "at first i’m mysterious, then i’m the whole group chat.",
+      "template": "at_first",
+      "color": "black",
+      "lines": [
+        "at first i’m",
+        "mysterious,",
+        "then i’m the whole",
+        "group chat."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 89,
+      "scoreBreakdown": {
+        "readability": 21,
+        "wordCount": 20,
+        "shareTrigger": 28,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-are-you-listening-no-but-im-nodding-beau",
+      "slug": "are-you-listening-no-but-im-nodding-beautifully",
+      "title": "are you listening? no, but i’m nodding beautifully.",
+      "template": "qa",
+      "color": "white",
+      "lines": [
+        "are you listening?",
+        "no, but i’m nodding",
+        "beautifully."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 91,
+      "scoreBreakdown": {
+        "readability": 23,
+        "wordCount": 20,
+        "shareTrigger": 28,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-im-the-plot-twist-sorry",
+      "slug": "im-the-plot-twist-sorry",
+      "title": "i’m the plot twist. sorry.",
+      "template": "short_warning",
+      "color": "black",
+      "lines": [
+        "i’m the plot twist.",
+        "sorry."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 89,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-at-first-im-chill-then-im-a-season-final",
+      "slug": "at-first-im-chill-then-im-a-season-finale",
+      "title": "at first i’m chill, then i’m a season finale.",
+      "template": "at_first",
+      "color": "white",
+      "lines": [
+        "at first i’m chill,",
+        "then i’m a",
+        "season finale."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 87,
+      "scoreBreakdown": {
+        "readability": 27,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-are-you-awake-no-this-is-a-screensaver",
+      "slug": "are-you-awake-no-this-is-a-screensaver",
+      "title": "are you awake? no, this is a screensaver.",
+      "template": "qa",
+      "color": "black",
+      "lines": [
+        "are you awake?",
+        "no, this is a",
+        "screensaver."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 91,
+      "scoreBreakdown": {
+        "readability": 29,
+        "wordCount": 20,
+        "shareTrigger": 23,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-rehearsing-arguments-i-already-lo",
+      "slug": "ceo-of-rehearsing-arguments-i-already-lost",
+      "title": "CEO of rehearsing arguments i already lost.",
+      "template": "ceo_of",
+      "color": "white",
+      "lines": [
+        "CEO of",
+        "rehearsing arguments",
+        "i already lost."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 87,
+      "scoreBreakdown": {
+        "readability": 28,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-at-first-im-low-maintenance-then-im-ever",
+      "slug": "at-first-im-low-maintenance-then-im-everyones-problem",
+      "title": "at first i’m low maintenance, then i’m everyone’s problem.",
+      "template": "at_first",
+      "color": "black",
+      "lines": [
+        "at first i’m low",
+        "maintenance,",
+        "then i’m everyone’s",
+        "problem."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 79,
+      "scoreBreakdown": {
+        "readability": 19,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-are-you-over-it-no-but-i-look-it",
+      "slug": "are-you-over-it-no-but-i-look-it",
+      "title": "are you over it? no, but i look it.",
+      "template": "qa",
+      "color": "white",
+      "lines": [
+        "are you over it?",
+        "no, but i look it."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 98,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 28,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-opening-the-fridge-for-emotional",
+      "slug": "ceo-of-opening-the-fridge-for-emotional-support",
+      "title": "CEO of opening the fridge for emotional support.",
+      "template": "ceo_of",
+      "color": "black",
+      "lines": [
+        "CEO of",
+        "opening the fridge for",
+        "emotional support."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 79,
+      "scoreBreakdown": {
+        "readability": 25,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-fun-until-someone-says-karaoke",
+      "slug": "fun-until-someone-says-karaoke",
+      "title": "fun until someone says karaoke.",
+      "template": "short_warning",
+      "color": "white",
+      "lines": [
+        "fun until someone",
+        "says karaoke."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 85,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-are-you-drunk-no-just-honest-early",
+      "slug": "are-you-drunk-no-just-honest-early",
+      "title": "are you drunk? no, just honest early.",
+      "template": "qa",
+      "color": "black",
+      "lines": [
+        "are you drunk?",
+        "no, just",
+        "honest early."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 93,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 23,
+        "colorFit": 10,
+        "originality": 10
+      }
+    },
+    {
+      "id": "prod-bl-ceo-of-making-plans-then-praying-they-ca",
+      "slug": "ceo-of-making-plans-then-praying-they-cancel",
+      "title": "CEO of making plans then praying they cancel.",
+      "template": "ceo_of",
+      "color": "white",
+      "lines": [
+        "CEO of",
+        "making plans then",
+        "praying they cancel."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 81,
+      "scoreBreakdown": {
+        "readability": 27,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-not-loud-just-fully-committed",
+      "slug": "not-loud-just-fully-committed",
+      "title": "not loud, just fully committed.",
+      "template": "short_warning",
+      "color": "black",
+      "lines": [
+        "not loud,",
+        "just fully committed."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 84,
+      "scoreBreakdown": {
+        "readability": 30,
+        "wordCount": 20,
+        "shareTrigger": 15,
+        "colorFit": 10,
+        "originality": 9
+      }
+    },
+    {
+      "id": "prod-bl-at-first-im-normal-then-im-a-documentary",
+      "slug": "at-first-im-normal-then-im-a-documentary",
+      "title": "at first i’m normal, then i’m a documentary.",
+      "template": "at_first",
+      "color": "white",
+      "lines": [
+        "at first i’m normal,",
+        "then i’m a",
+        "documentary."
+      ],
+      "status": "draft",
+      "image": null,
+      "score": 88,
+      "scoreBreakdown": {
+        "readability": 28,
+        "wordCount": 20,
+        "shareTrigger": 20,
+        "colorFit": 10,
+        "originality": 10
+      }
+    }
+  ]
+}

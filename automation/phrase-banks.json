@@ -1,0 +1,42 @@
+{
+  "at_first": {
+    "quiet": ["calm", "polite", "mysterious", "chill", "low maintenance", "normal"],
+    "unhinged": ["a 9 minute voice note", "a press conference", "the whole group chat", "a season finale", "everyone’s problem", "a documentary"]
+  },
+  "qa": [
+    "are you lost? no, just dramatic.",
+    "are you late? no, i’m anticipated.",
+    "are you listening? no, but i’m nodding beautifully.",
+    "are you awake? no, this is a screensaver.",
+    "are you over it? no, but i look it.",
+    "are you drunk? no, just honest early.",
+    "are you busy? no, just unavailable to you.",
+    "are you crying? no, i’m leaking confidence."
+  ],
+  "ceo_of": [
+    "CEO of saying one drink and meaning it spiritually.",
+    "CEO of typing a paragraph then sending ok.",
+    "CEO of checking my bank app with one eye closed.",
+    "CEO of rehearsing arguments i already lost.",
+    "CEO of opening the fridge for emotional support.",
+    "CEO of making plans then praying they cancel.",
+    "CEO of answering texts only in my head.",
+    "CEO of leaving the party without telling anyone."
+  ],
+  "short_warning": [
+    "trust me, i’m guessing.",
+    "bad influence. good company.",
+    "your ex would hate me.",
+    "i’m the plot twist. sorry.",
+    "fun until someone says karaoke.",
+    "not loud, just fully committed.",
+    "do not hand me the aux.",
+    "i came for the gossip."
+  ],
+  "blockedTerms": [
+    "nike", "adidas", "supreme", "gucci", "prada", "disney", "marvel", "pixar", "barbie", "netflix", "spotify", "tiktok",
+    "instagram", "facebook", "whatsapp", "snapchat", "youtube", "google", "apple", "iphone", "amazon", "uber", "tinder",
+    "hinge", "bumble", "starbucks", "mcdonalds", "ikea", "coca cola", "red bull", "playstation", "xbox", "nintendo",
+    "pokemon", "harry potter", "star wars", "taylor swift", "beyonce", "kardashian", "dumbfax", "dumbbfax", "nofltrs", "wearcaption"
+  ]
+}

@@ -13,5 +13,10 @@
     "#relatable #memes #humor",
     "#funny #relatable #coldfax",
     "#memes #funny #streetwear"
-  ]
+  ],
+  "captionMode": "fixed",
+  "fixedCaption": "Shirt is now available. Link in bio.",
+  "fixedHashtags": "#memes #relatable #funny",
+  "defaultFirstComment": "Shirt is now available. Link in bio.",
+  "prioritizeWinners": true
 }

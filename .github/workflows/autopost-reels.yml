@@ -60,6 +60,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           PUBLIC_VIDEO_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/automation/out/latest.mp4
           PUBLIC_REPO_RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
@@ -76,4 +77,5 @@ jobs:
           git config user.email "bot@coldfax.shop"
           git add automation/queue.json
           git diff --cached --quiet || git commit -m "chore(autopost): record published reel"
+          git pull --rebase
           git push

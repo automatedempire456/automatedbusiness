@@ -15,7 +15,7 @@
 
 import { execFileSync } from "node:child_process";
 
-const GRAPH_VERSION = "v21.0";
+const GRAPH_VERSION = process.env.GRAPH_API_VERSION?.trim() || "v21.0";
 
 function requireEnv(name) {
   const val = process.env[name];

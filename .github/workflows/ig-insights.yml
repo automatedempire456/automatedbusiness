@@ -1,0 +1,43 @@
+name: Weekly Instagram Insights ($0)
+
+on:
+  schedule:
+    # Sundays at 10:00 UTC
+    - cron: "0 10 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: coldfax-insights
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Pull Reel metrics and rank formats
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+        run: node scripts/pull-ig-insights.mjs
+
+      - name: Commit results
+        run: |
+          git config user.name "coldfax-bot"
+          git config user.email "bot@coldfax.shop"
+          git add automation/analytics.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(insights): weekly Reel metrics"
+          git pull --rebase
+          git push

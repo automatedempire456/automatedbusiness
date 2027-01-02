@@ -15,24 +15,23 @@
  *   DISCORD_WEBHOOK_URL  Free webhook URL for publish/error alerts
  */
 
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import {
+  GRAPH_VERSION,
+  buildStaticReel,
+  indexCatalogByImage,
+  loadJson,
+  notifyDiscord,
+  saveJson,
+} from "./lib/shared.mjs";
 
-const GRAPH_VERSION = "v21.0";
 const CONFIG_PATH = path.resolve("automation/config.json");
 const QUEUE_PATH = path.resolve("automation/queue.json");
-const OUT_DIR = path.resolve("automation/out");
-const OUT_MP4 = path.join(OUT_DIR, "latest.mp4");
+const CATALOG_PATH = path.resolve("automation/catalog.json");
+const ANALYTICS_PATH = path.resolve("automation/analytics.json");
+const OUT_MP4 = path.resolve("automation/out/latest.mp4");
 const DRY_RUN = process.env.DRY_RUN === "true";
-
-function loadJson(filePath) {
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
-}
-
-function saveJson(filePath, data) {
-  fs.writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-}
 
 function requireEnv(name) {
   const val = process.env[name];
@@ -42,106 +41,43 @@ function requireEnv(name) {
   return val.trim();
 }
 
-async function notifyDiscord(message) {
-  const hook = process.env.DISCORD_WEBHOOK_URL;
-  if (!hook || !hook.trim()) return;
-  try {
-    await fetch(hook.trim(), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: message }),
-    });
-  } catch (err) {
-    console.warn("Discord notification skipped:", err.message);
-  }
-}
-
 /**
  * Picks the next item to publish:
- * 1. First unposted item in queue order.
- * 2. If all posted and config.loopQueue === true, picks the oldest posted item
- *    whose elapsed time >= config.cooldownDays so the account never goes silent.
+ * 1. Unposted items first, in queue order.
+ * 2. If all are posted and config.loopQueue is true, items past config.cooldownDays,
+ *    oldest first.
+ * 3. With config.prioritizeWinners, step 2 ranks by save+share rate instead. Anything
+ *    that has waited twice the cooldown still goes first, so nothing is starved.
+ * In every case the opposite shirt colour to the last post wins if one is available,
+ * which keeps the white/black checkerboard grid.
  */
-function selectNextItem(queue, config) {
-  const unpostedIdx = queue.findIndex((item) => !item.posted);
-  if (unpostedIdx !== -1) {
-    return { index: unpostedIdx, item: queue[unpostedIdx], isLoop: false };
-  }
+function selectNextItem(queue, config, colorOf, scores) {
+  const entries = queue.map((item, index) => ({
+    item,
+    index,
+    at: Date.parse(item.postedAt || "") || 0,
+  }));
+  const last = entries.filter((e) => e.at).sort((a, b) => b.at - a.at)[0];
+  const lastColor = last ? colorOf(last.item) : null;
+  const pick = (list) => list.find((e) => colorOf(e.item) !== lastColor) || list[0];
 
-  if (!config.loopQueue || queue.length === 0) {
-    return null;
-  }
+  const unposted = entries.filter((e) => !e.item.posted);
+  if (unposted.length > 0) return { ...pick(unposted), isLoop: false };
+  if (!config.loopQueue) return null;
 
   const cooldownMs = Math.max(0, Number(config.cooldownDays ?? 3)) * 86_400_000;
   const now = Date.now();
+  const eligible = entries
+    .filter((e) => now - e.at >= cooldownMs)
+    .sort((a, b) => a.at - b.at);
+  if (eligible.length === 0) return null;
 
-  let oldestIdx = -1;
-  let oldestTime = Infinity;
-
-  queue.forEach((entry, idx) => {
-    const t = entry.postedAt ? Date.parse(entry.postedAt) : 0;
-    if (Number.isNaN(t) || now - t >= cooldownMs) {
-      if (t < oldestTime) {
-        oldestTime = t;
-        oldestIdx = idx;
-      }
-    }
-  });
-
-  if (oldestIdx === -1) return null;
-  return { index: oldestIdx, item: queue[oldestIdx], isLoop: true };
-}
-
-function buildStaticReelMp4(imagePath, config, itemDuration) {
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  const absImg = path.resolve(imagePath);
-  if (!fs.existsSync(absImg)) {
-    throw new Error(`Image file not found: ${absImg}`);
+  if (config.prioritizeWinners) {
+    const overdue = (e) => (now - e.at >= cooldownMs * 2 ? 1 : 0);
+    const score = (e) => Number(scores[e.item.id]?.score ?? 0);
+    eligible.sort((a, b) => overdue(b) - overdue(a) || score(b) - score(a) || a.at - b.at);
   }
-
-  const w = Number(config.videoWidth || 1080);
-  const h = Number(config.videoHeight || 1920);
-  const fps = Number(config.fps || 30);
-  const dur = Number(itemDuration || config.durationSec || 5);
-
-  // Pure static image -> Meta-compliant H.264 9:16 MP4 + silent AAC + faststart moov atom.
-  // Zero text, zero scrims, zero grain, zero watermarks, zero zoom.
-  execFileSync(
-    "ffmpeg",
-    [
-      "-y",
-      "-loop",
-      "1",
-      "-i",
-      absImg,
-      "-f",
-      "lavfi",
-      "-i",
-      "anullsrc=channel_layout=stereo:sample_rate=44100",
-      "-t",
-      String(dur),
-      "-vf",
-      `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},format=yuv420p`,
-      "-c:v",
-      "libx264",
-      "-preset",
-      "medium",
-      "-crf",
-      "20",
-      "-r",
-      String(fps),
-      "-c:a",
-      "aac",
-      "-b:a",
-      "128k",
-      "-shortest",
-      "-movflags",
-      "+faststart",
-      OUT_MP4,
-    ],
-    { stdio: "inherit" }
-  );
-  console.log(`Built pure static ${w}x${h} Reel (${dur}s): ${OUT_MP4}`);
+  return { ...pick(eligible), isLoop: true };
 }
 
 async function graphPost(endpoint, params) {
@@ -192,6 +128,9 @@ async function waitForContainerReady(containerId, accessToken) {
 }
 
 function resolveCaption(item, index, queue, config) {
+  if (config.captionMode === "fixed") {
+    return `${config.fixedCaption}\n\n${config.fixedHashtags}`;
+  }
   const count = Number(item.postCount || 0);
   const variants = Array.isArray(item.captionVariants) && item.captionVariants.length > 0
     ? item.captionVariants
@@ -213,6 +152,9 @@ async function main() {
   const mode = process.argv[2] || "publish";
   const config = loadJson(CONFIG_PATH);
   const queue = loadJson(QUEUE_PATH);
+  const catalogByImage = indexCatalogByImage(loadJson(CATALOG_PATH, []));
+  const colorOf = (item) => catalogByImage.get(item.image)?.color || "unknown";
+  const scores = loadJson(ANALYTICS_PATH, {}).items || {};
 
   if (mode === "validate") {
     if (!Array.isArray(queue) || queue.length === 0) {
@@ -225,15 +167,19 @@ async function main() {
       if (!fs.existsSync(path.resolve(entry.image))) {
         throw new Error(`Missing image file for ${entry.id}: ${entry.image}`);
       }
+      const span = entry.textSpan;
+      if (span && !(Array.isArray(span) && span.length === 2 && span[0] >= 0 && span[0] < span[1])) {
+        throw new Error(`Invalid textSpan for ${entry.id}: ${JSON.stringify(span)}`);
+      }
     }
-    const next = selectNextItem(queue, config);
+    const next = selectNextItem(queue, config, colorOf, scores);
     console.log(
       `Queue valid (${queue.length} items). Next up: ${next ? next.item.id : "none (cooldown)"}`
     );
     return;
   }
 
-  const selection = selectNextItem(queue, config);
+  const selection = selectNextItem(queue, config, colorOf, scores);
   if (!selection) {
     console.log("No eligible item to post right now (queue complete or cooldown active).");
     return;
@@ -241,6 +187,7 @@ async function main() {
 
   const { index, item, isLoop } = selection;
   const postFormat = config.mode === "feed" ? "feed" : "reels";
+  const firstComment = String(item.firstComment || config.defaultFirstComment || "").trim();
   const captionToPost = resolveCaption(item, index, queue, config);
   console.log(
     `Selected ${item.id} | format=${postFormat} | loop=${isLoop} | postCount=${item.postCount || 0} | image=${item.image}`
@@ -253,7 +200,7 @@ async function main() {
 
   if (mode === "build") {
     if (postFormat === "reels") {
-      buildStaticReelMp4(item.image, config, item.durationSec);
+      buildStaticReel(item.image, OUT_MP4, config, item);
     } else {
       console.log("Feed photo mode selected — skipping FFmpeg MP4 build.");
     }
@@ -262,7 +209,7 @@ async function main() {
 
   // Publish mode
   if (postFormat === "reels" && !fs.existsSync(OUT_MP4)) {
-    buildStaticReelMp4(item.image, config, item.durationSec);
+    buildStaticReel(item.image, OUT_MP4, config, item);
   }
 
   if (DRY_RUN) {
@@ -271,7 +218,7 @@ async function main() {
       id: item.id,
       format: postFormat,
       caption: captionToPost,
-      firstComment: item.firstComment || null,
+      firstComment: firstComment || null,
     });
     return;
   }
@@ -319,10 +266,10 @@ async function main() {
   const mediaId = String(published.id || "");
   console.log(`Published Instagram ${postFormat.toUpperCase()} ID: ${mediaId}`);
 
-  if (item.firstComment && String(item.firstComment).trim()) {
+  if (firstComment) {
     try {
       const commentRes = await graphPost(`${mediaId}/comments`, {
-        message: String(item.firstComment).trim(),
+        message: firstComment,
         access_token: accessToken,
       });
       console.log(`Posted first comment ID: ${commentRes.id || "ok"}`);

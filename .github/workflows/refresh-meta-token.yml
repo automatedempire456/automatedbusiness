@@ -27,5 +27,6 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node scripts/refresh-ig-token.mjs

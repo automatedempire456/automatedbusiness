@@ -7,6 +7,7 @@
  *   node scripts/sync-fourthwall.mjs validate        -> checks catalog.json & local state
  *   node scripts/sync-fourthwall.mjs list-templates  -> prints available blank tee template IDs
  *   node scripts/sync-fourthwall.mjs sync            -> uploads new PNGs & creates products
+ *   node scripts/sync-fourthwall.mjs checklist       -> writes the manual cover-photo checklist
  *
  * Required GitHub Secrets for live sync:
  *   FOURTHWALL_API_USERNAME  From Fourthwall Dashboard -> Settings -> For Developers
@@ -24,6 +25,7 @@ import path from "node:path";
 const API_BASE = "https://api.fourthwall.com/open-api/v1.0";
 const CATALOG_PATH = path.resolve("automation/catalog.json");
 const SYNCED_PATH = path.resolve("automation/fourthwall-synced.json");
+const CHECKLIST_PATH = path.resolve("automation/fourthwall-cover-checklist.md");
 const OUT_DIR = path.resolve("automation/out/prints");
 const FONT_PATH = path.resolve("automation/fonts/PTSerif-Bold.ttf");
 const FONT_ITALIC_PATH = path.resolve("automation/fonts/PTSerif-BoldItalic.ttf");
@@ -90,9 +92,7 @@ async function fwFetch(endpoint, options = {}) {
 
 function ensurePngRendered(item) {
   const chosenFont =
-    item.print?.fontStyle === "italic" && fs.existsSync(FONT_ITALIC_PATH)
-      ? FONT_ITALIC_PATH
-      : FONT_PATH;
+    item.print?.fontStyle === "italic" ? FONT_ITALIC_PATH : FONT_PATH;
   if (!fs.existsSync(chosenFont)) {
     throw new Error(`Missing font file: ${chosenFont}`);
   }
@@ -192,6 +192,68 @@ async function listTemplates() {
   }
 }
 
+const nameKey = (name) => String(name || "").toLowerCase().trim();
+
+// The endpoint returns 20 products per page by default, so read every page.
+async function listLiveProducts() {
+  const all = [];
+  for (let page = 0; page < 100; page += 1) {
+    const data = await fwFetch(`/products?page=${page}&size=100`);
+    const results = Array.isArray(data) ? data : data?.results || data?.products || [];
+    all.push(...results);
+    if (Array.isArray(data) || results.length === 0) break;
+    if (data?.totalPages !== undefined ? page + 1 >= data.totalPages : results.length < 100) break;
+  }
+  return new Map(all.map((p) => [nameKey(p.name), p]));
+}
+
+function writeCoverChecklist(catalog, synced) {
+  const done = new Set(
+    (fs.existsSync(CHECKLIST_PATH) ? fs.readFileSync(CHECKLIST_PATH, "utf8") : "")
+      .split("\n")
+      .filter((l) => /^\| \[x\]/i.test(l))
+      .map((l) => l.match(/`(prod-[^`]+)`/)?.[1])
+  );
+  const rows = catalog
+    .filter((item) => synced[item.id])
+    .map((item) => {
+      const id = synced[item.id].fourthwallProductId;
+      const title = item.title.replace(/\|/g, "\\|");
+      return `| [${done.has(item.id) ? "x" : " "}] | ${title} | ${item.color} | ${id ? `\`${id}\`` : "not recorded, search by title"} | [${path.basename(item.image)}](../${item.image}) | \`${item.id}\` |`;
+    });
+  fs.writeFileSync(
+    CHECKLIST_PATH,
+    `# Fourthwall cover photos: one-time manual checklist
+
+Fourthwall's API cannot upload custom gallery photos, so each cover is swapped by hand.
+
+1. Open **Fourthwall Dashboard → Products** and pick the product.
+2. Go to **Photography & design**, upload the matching photo and drag it to first position.
+3. Mark the row \`[x]\`. Ticks are kept when this file is regenerated.
+
+| Done | Product | Shirt | Fourthwall ID | Cover photo | Catalog ID |
+| --- | --- | --- | --- | --- | --- |
+${rows.join("\n")}
+`,
+    "utf8"
+  );
+  console.log(`Wrote ${path.relative(process.cwd(), CHECKLIST_PATH)} (${rows.length} products).`);
+}
+
+// Products matched by name before IDs were stored have none; fill them in from the live shop.
+function backfillProductIds(catalog, synced, live) {
+  let changed = false;
+  for (const item of catalog) {
+    const entry = synced[item.id];
+    const liveId = live.get(nameKey(item.title))?.id;
+    if (entry && !entry.fourthwallProductId && liveId) {
+      entry.fourthwallProductId = liveId;
+      changed = true;
+    }
+  }
+  if (changed) saveJson(SYNCED_PATH, synced);
+}
+
 async function main() {
   const mode = process.argv[2] || "sync";
   const catalog = loadJson(CATALOG_PATH, []);
@@ -206,6 +268,11 @@ async function main() {
     return;
   }
 
+  if (mode === "checklist") {
+    writeCoverChecklist(catalog, synced);
+    return;
+  }
+
   if (mode === "list-templates") {
     for (const t of await listTemplates()) {
       console.log(`${t.productId} | ${t.brand} | ${t.name} | ${t.basePrice?.amount} ${t.basePrice?.currency}`);
@@ -216,6 +283,10 @@ async function main() {
   const pending = catalog.filter((item) => !synced[item.id]);
   if (pending.length === 0) {
     console.log("All catalog products are already synced to Fourthwall.");
+    if (!DRY_RUN && process.env.FOURTHWALL_API_USERNAME?.trim()) {
+      backfillProductIds(catalog, synced, await listLiveProducts());
+    }
+    if (!DRY_RUN) writeCoverChecklist(catalog, synced);
     return;
   }
 
@@ -230,17 +301,15 @@ async function main() {
   const templateId = await pickTemplateId(process.env.FOURTHWALL_TEMPLATE_ID);
 
   // Deduplicate against live shop product names so re-runs never create duplicates
-  const existingData = await fwFetch("/products");
-  const existingList = Array.isArray(existingData)
-    ? existingData
-    : existingData?.results || existingData?.products || [];
-  const existingNames = new Set(existingList.map((p) => String(p.name || "").toLowerCase().trim()));
+  const live = await listLiveProducts();
+  backfillProductIds(catalog, synced, live);
 
   let createdCount = 0;
   for (const item of pending.slice(0, Number(process.env.SYNC_LIMIT) || pending.length)) {
-    if (existingNames.has(item.title.toLowerCase().trim())) {
+    const existing = live.get(nameKey(item.title));
+    if (existing) {
       console.log(`Skipping existing live product: ${item.title}`);
-      synced[item.id] = { skippedExisting: true, syncedAt: new Date().toISOString() };
+      synced[item.id] = { fourthwallProductId: existing.id || null, skippedExisting: true, syncedAt: new Date().toISOString() };
       saveJson(SYNCED_PATH, synced);
       continue;
     }
@@ -260,7 +329,8 @@ async function main() {
         description: item.description,
         productTemplateId: templateId,
         colors: [item.color === "white" ? "White" : "Black"],
-        regions: [{ region: "back", imageId }],
+        // The artboard already contains the top margin, so skip Fourthwall's preferred placement.
+        regions: [{ region: "back", imageId, placementStrategy: "FULL_REGION" }],
         profitMargin,
         publishOnCreate: true,
       }),
@@ -284,6 +354,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 13000));
   }
 
+  writeCoverChecklist(catalog, synced);
   await notifyDiscord(
     `[cold.fax] Fourthwall auto-sync finished: **${createdCount}** new products created.`
   );

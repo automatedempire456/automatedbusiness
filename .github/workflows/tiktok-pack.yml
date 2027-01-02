@@ -1,0 +1,46 @@
+name: Build TikTok Studio Pack ($0)
+
+on:
+  schedule:
+    # 1st of every month at 07:00 UTC
+    - cron: "0 7 1 * *"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First posting date (YYYY-MM-DD, blank = tomorrow)"
+        type: string
+        default: ""
+
+concurrency:
+  group: coldfax-tiktok
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Build videos and schedule.csv
+        env:
+          START: ${{ inputs.start }}
+        run: node scripts/export-tiktok-pack.mjs ${START:+--start "$START"}
+
+      - name: Upload the pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-pack
+          path: automation/out/tiktok-pack/
+          retention-days: 30

@@ -45,6 +45,10 @@ jobs:
       - name: Validate catalog
         run: node scripts/sync-fourthwall.mjs validate
 
+      - name: Check every print renders without clipping
+        if: inputs.mode != 'list-templates' && inputs.dry_run != true
+        run: python3 scripts/render-print-png.py --check-catalog automation/catalog.json automation/fonts
+
       - name: Run Fourthwall Open API sync
         env:
           FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
@@ -68,6 +72,7 @@ jobs:
         run: |
           git config user.name "coldfax-bot"
           git config user.email "bot@coldfax.shop"
-          git add automation/fourthwall-synced.json
+          git add automation/fourthwall-synced.json automation/fourthwall-cover-checklist.md
           git diff --cached --quiet || git commit -m "chore(fourthwall): record auto-uploaded products"
+          git pull --rebase
           git push
