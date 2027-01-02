@@ -158,7 +158,8 @@
   "prod-ar-vitamin-c": {
     "skippedExisting": true,
     "syncedAt": "2026-12-27T18:41:16.735Z",
-    "fourthwallProductId": "2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492"
+    "fourthwallProductId": "2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg"
   },
   "prod-ar-pattern": {
     "fourthwallProductId": "ad507ab2-b05b-4517-84af-bf894253a123",
@@ -167,10 +168,11 @@
     "syncedAt": "2026-12-27T18:41:23.697Z"
   },
   "prod-ar-unavailable": {
-    "fourthwallProductId": "aa7d6ca4-ab11-49e0-abc8-4a92968e8364",
-    "imageId": "cf2677fbf71f853cf17aaea02e38ef21",
-    "templateId": "pro_8be1acca2fe7403f89",
-    "syncedAt": "2026-12-27T18:41:43.488Z"
+    "fourthwallProductId": "237efc8e-317d-4d42-9f8d-3e693b3ed796",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+    "skippedExisting": true,
+    "syncedAt": "2026-12-27T18:41:43.488Z",
+    "replaces": "aa7d6ca4-ab11-49e0-abc8-4a92968e8364"
   },
   "prod-ar-allergic": {
     "fourthwallProductId": "02fd6de5-5acb-479c-834d-744c8f80a297",
@@ -187,7 +189,8 @@
   "prod-ar-deposits": {
     "skippedExisting": true,
     "syncedAt": "2026-12-27T18:42:36.339Z",
-    "fourthwallProductId": "34446c30-8e2b-4b98-86c6-bd47775419d2"
+    "fourthwallProductId": "34446c30-8e2b-4b98-86c6-bd47775419d2",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg"
   },
   "prod-ar-polite": {
     "fourthwallProductId": "9707e246-2113-4fdc-8da9-6e7a105b50fe",

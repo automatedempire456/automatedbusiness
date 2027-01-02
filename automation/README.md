@@ -28,7 +28,6 @@ option, and unaudited TikTok apps can only post private videos.
 | `IG_ACCESS_TOKEN` | Reels and insights | Required for Instagram |
 | `FOURTHWALL_API_USERNAME`, `FOURTHWALL_API_PASSWORD` | Product creation | Required for Fourthwall |
 | `GH_PAT` | Saving the refreshed token | Required for a hands-free refresh |
-| `FOURTHWALL_TEMPLATE_ID` | Choosing another blank tee | Optional |
 | `DISCORD_WEBHOOK_URL` | Alerts | Optional |
 | `IG_USER_ID`, `META_APP_ID`, `META_APP_SECRET` | Facebook Login tokens only | Optional |
 
@@ -65,6 +64,15 @@ a few weeks of insights.
 `textSpan` on a queue item is the left and right edge of the shirt text in the photo, in pixels. The 3:4
 photos lose 25% of their width in a 9:16 Reel, and this keeps the text in frame. Add it to any new photo
 whose text fills more than about 70% of the width.
+
+## Locked Fourthwall blank
+
+Every product uses **Gildan Unisex Softstyle T-Shirt, Printful DTG** (`pro_O7Dd4-6JTUuq48NSUd3TMg`, $9.50), priced for
+**€20 profit** before payment fees. The sync stops if that blank is missing, renamed or above
+`fourthwallMaxBasePriceUsd`. To change it, edit `config.json`; there is no secret or fallback.
+
+Fourthwall can't change the blank of an existing product. If the lock changes, the next sync creates
+replacements and records the old IDs under `replaces` in `fourthwall-synced.json`. Hide the old ones by hand.
 
 ## Adding a design
 

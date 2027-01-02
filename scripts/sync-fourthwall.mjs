@@ -13,8 +13,9 @@
  *   FOURTHWALL_API_USERNAME  From Fourthwall Dashboard -> Settings -> For Developers
  *   FOURTHWALL_API_PASSWORD  From Fourthwall Dashboard -> Settings -> For Developers
  *
+ * The blank, price cap and net profit are locked in automation/config.json.
+ *
  * Optional GitHub Secrets:
- *   FOURTHWALL_TEMPLATE_ID   Preferred blank heavyweight unisex t-shirt template ID
  *   DISCORD_WEBHOOK_URL      Free Discord webhook for sync notifications
  */
 
@@ -29,6 +30,7 @@ const CHECKLIST_PATH = path.resolve("automation/fourthwall-cover-checklist.md");
 const OUT_DIR = path.resolve("automation/out/prints");
 const FONT_PATH = path.resolve("automation/fonts/PTSerif-Bold.ttf");
 const FONT_ITALIC_PATH = path.resolve("automation/fonts/PTSerif-BoldItalic.ttf");
+const CONFIG = JSON.parse(fs.readFileSync(path.resolve("automation/config.json"), "utf8"));
 const DRY_RUN = process.env.DRY_RUN === "true";
 
 function loadJson(filePath, fallback) {
@@ -154,32 +156,28 @@ async function uploadArtworkAndGetImageId(pngPath, filename) {
   return imageId;
 }
 
-async function pickTemplateId(preferredId) {
-  if (preferredId && preferredId.trim()) return preferredId.trim();
-  const all = await listTemplates();
-  const list = all.filter((t) => t.supportsBackendRendering !== false);
-  const tee = list.find(
-    (t) => /heavyweight|oversize|boxy/i.test(t.name || "") && /tee|t-shirt/i.test(t.name || "")
-  );
-  if (!tee?.productId) {
-    throw new Error(
-      `No heavyweight/boxy tee found among ${all.length} templates. Run list-templates and set FOURTHWALL_TEMPLATE_ID.`
-    );
+/**
+ * Every product uses the one blank set in automation/config.json. There is no fallback:
+ * if it is missing, renamed or above the price cap, nothing is created.
+ */
+async function loadLockedTemplate() {
+  const { fourthwallTemplateId: id, fourthwallTemplateName: name, fourthwallMaxBasePriceUsd: cap } = CONFIG;
+  const tpl = (await listTemplates()).find((t) => t.productId === id);
+  if (!tpl) throw new Error(`STOP: locked blank ${id} is not available.`);
+  if (tpl.name.trim() !== name) throw new Error(`STOP: ${id} is now "${tpl.name}", expected "${name}".`);
+  const { amount, currency } = tpl.basePrice || {};
+  if (currency !== "USD" || !(amount > 0) || amount > cap) {
+    throw new Error(`STOP: ${name} costs ${amount} ${currency}, above the $${cap} cap.`);
   }
-  console.log(`Auto-selected template: ${tee.name} (${tee.productId})`);
-  return tee.productId;
-}
-
-// Fourthwall takes a USD margin over base cost, so convert the EUR retail price at today's rate.
-async function marginFor(templateId, priceEur) {
-  const tpl = (await listTemplates()).find((t) => t.productId === templateId);
-  if (tpl?.basePrice?.currency !== "USD") throw new Error(`No USD base price for template ${templateId}`);
-  const res = await fetch("https://api.frankfurter.app/latest?from=EUR&to=USD");
+  const res = await fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD");
   const rate = (await res.json())?.rates?.USD;
-  if (!rate) throw new Error("Could not read EUR/USD exchange rate.");
-  const margin = Math.round((priceEur * rate - tpl.basePrice.amount) * 100) / 100;
-  if (!(margin > 0)) throw new Error(`€${priceEur} does not cover the base cost of ${tpl.name}`);
-  return margin;
+  if (!(rate > 0.5 && rate < 2)) throw new Error("Could not read a sane EUR/USD exchange rate.");
+  const profitMargin = Math.round(CONFIG.targetNetProfitEur * rate * 100) / 100;
+  const retail = amount + profitMargin;
+  console.log(
+    `BLANK ${tpl.name} | ${id} | base $${amount} | margin $${profitMargin} (€${CONFIG.targetNetProfitEur} at ${rate}) | retail $${retail.toFixed(2)} / €${(retail / rate).toFixed(2)}`
+  );
+  return { templateId: id, profitMargin };
 }
 
 async function listTemplates() {
@@ -204,22 +202,29 @@ async function listLiveProducts() {
     if (Array.isArray(data) || results.length === 0) break;
     if (data?.totalPages !== undefined ? page + 1 >= data.totalPages : results.length < 100) break;
   }
-  return new Map(all.map((p) => [nameKey(p.name), p]));
+  return all;
 }
+
+const findByName = (live, item, exceptId) =>
+  live.find((p) => nameKey(p.name) === nameKey(item.title) && p.id !== exceptId);
+
+/** New items, plus products made on a different blank, which the API can only replace. */
+const needsProduct = (item, synced) => synced[item.id]?.templateId !== CONFIG.fourthwallTemplateId;
 
 function writeCoverChecklist(catalog, synced) {
   const done = new Set(
     (fs.existsSync(CHECKLIST_PATH) ? fs.readFileSync(CHECKLIST_PATH, "utf8") : "")
       .split("\n")
       .filter((l) => /^\| \[x\]/i.test(l))
-      .map((l) => l.match(/`(prod-[^`]+)`/)?.[1])
+      // Keyed on the product ID, so a replaced product needs its cover again.
+      .map((l) => l.match(/`([0-9a-f-]{36})`/)?.[1])
   );
   const rows = catalog
     .filter((item) => synced[item.id])
     .map((item) => {
       const id = synced[item.id].fourthwallProductId;
       const title = item.title.replace(/\|/g, "\\|");
-      return `| [${done.has(item.id) ? "x" : " "}] | ${title} | ${item.color} | ${id ? `\`${id}\`` : "not recorded, search by title"} | [${path.basename(item.image)}](../${item.image}) | \`${item.id}\` |`;
+      return `| [${done.has(id) ? "x" : " "}] | ${title} | ${item.color} | ${id ? `\`${id}\`` : "not recorded, search by title"} | [${path.basename(item.image)}](../${item.image}) | \`${item.id}\` |`;
     });
   fs.writeFileSync(
     CHECKLIST_PATH,
@@ -245,7 +250,7 @@ function backfillProductIds(catalog, synced, live) {
   let changed = false;
   for (const item of catalog) {
     const entry = synced[item.id];
-    const liveId = live.get(nameKey(item.title))?.id;
+    const liveId = findByName(live, item)?.id;
     if (entry && !entry.fourthwallProductId && liveId) {
       entry.fourthwallProductId = liveId;
       changed = true;
@@ -263,8 +268,11 @@ async function main() {
     if (!Array.isArray(catalog) || catalog.length === 0) {
       throw new Error("automation/catalog.json is empty.");
     }
-    const pending = catalog.filter((item) => !synced[item.id]);
+    const pending = catalog.filter((item) => needsProduct(item, synced));
     console.log(`Catalog valid (${catalog.length} products, ${pending.length} pending upload).`);
+    console.log(
+      `lockedTemplate=${CONFIG.fourthwallTemplateId} (${CONFIG.fourthwallTemplateName}), maxBase=$${CONFIG.fourthwallMaxBasePriceUsd}, targetNetProfit=€${CONFIG.targetNetProfitEur}`
+    );
     return;
   }
 
@@ -280,7 +288,7 @@ async function main() {
     return;
   }
 
-  const pending = catalog.filter((item) => !synced[item.id]);
+  const pending = catalog.filter((item) => needsProduct(item, synced));
   if (pending.length === 0) {
     console.log("All catalog products are already synced to Fourthwall.");
     if (!DRY_RUN && process.env.FOURTHWALL_API_USERNAME?.trim()) {
@@ -293,12 +301,12 @@ async function main() {
   if (DRY_RUN) {
     console.log(`DRY_RUN=true — would create ${pending.length} Fourthwall products:`);
     for (const item of pending) {
-      console.log(`  - ${item.id} | ${item.title} | €${item.priceEur}`);
+      console.log(`  - ${item.id} | ${item.title}${synced[item.id] ? " (replaces a product on another blank)" : ""}`);
     }
     return;
   }
 
-  const templateId = await pickTemplateId(process.env.FOURTHWALL_TEMPLATE_ID);
+  const { templateId, profitMargin } = await loadLockedTemplate();
 
   // Deduplicate against live shop product names so re-runs never create duplicates
   const live = await listLiveProducts();
@@ -306,11 +314,11 @@ async function main() {
 
   let createdCount = 0;
   for (const item of pending.slice(0, Number(process.env.SYNC_LIMIT) || pending.length)) {
-    const existing = live.get(nameKey(item.title));
+    const previousId = synced[item.id]?.fourthwallProductId;
+    const existing = findByName(live, item, previousId);
     if (existing) {
-      console.log(`Skipping existing live product: ${item.title}`);
-      synced[item.id] = { fourthwallProductId: existing.id || null, skippedExisting: true, syncedAt: new Date().toISOString() };
-      saveJson(SYNCED_PATH, synced);
+      // Its blank can't be read through the API, so a person has to check it.
+      console.log(`::warning::"${item.title}" already exists as ${existing.id}. Nothing created. Check its blank by hand.`);
       continue;
     }
 
@@ -319,7 +327,6 @@ async function main() {
     console.log(`Uploading artwork to Fourthwall media library...`);
     const imageId = await uploadArtworkAndGetImageId(pngPath, `coldfax-${item.slug}.png`);
 
-    const profitMargin = await marginFor(templateId, item.priceEur);
     console.log(`Creating product: ${item.title}`);
     const created = await fwFetch("/products", {
       method: "POST",
@@ -341,6 +348,7 @@ async function main() {
       imageId,
       templateId,
       syncedAt: new Date().toISOString(),
+      ...(previousId && { replaces: previousId }),
     };
     saveJson(SYNCED_PATH, synced);
     createdCount += 1;

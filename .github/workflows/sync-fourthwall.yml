@@ -16,6 +16,14 @@ on:
         description: "Preview pending products without calling Fourthwall API"
         type: boolean
         default: true
+      limit:
+        description: "Most products to create in this run (blank = all)"
+        type: string
+        default: ""
+
+concurrency:
+  group: coldfax-fourthwall
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -53,7 +61,7 @@ jobs:
         env:
           FOURTHWALL_API_USERNAME: ${{ secrets.FOURTHWALL_API_USERNAME }}
           FOURTHWALL_API_PASSWORD: ${{ secrets.FOURTHWALL_API_PASSWORD }}
-          FOURTHWALL_TEMPLATE_ID: ${{ secrets.FOURTHWALL_TEMPLATE_ID || 'pro_8be1acca2fe7403f89' }}
+          SYNC_LIMIT: ${{ inputs.limit }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |

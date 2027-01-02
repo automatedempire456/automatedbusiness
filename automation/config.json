@@ -18,5 +18,9 @@
   "fixedCaption": "Shirt is now available. Link in bio.",
   "fixedHashtags": "#memes #relatable #funny",
   "defaultFirstComment": "Shirt is now available. Link in bio.",
-  "prioritizeWinners": true
+  "prioritizeWinners": true,
+  "fourthwallTemplateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+  "fourthwallTemplateName": "Gildan Unisex Softstyle T-Shirt",
+  "fourthwallMaxBasePriceUsd": 9.5,
+  "targetNetProfitEur": 20
 }

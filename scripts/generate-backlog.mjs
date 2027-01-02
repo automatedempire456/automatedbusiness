@@ -241,7 +241,7 @@ function promote(ctx, { id, apply }) {
     console.log(`${apply ? "PROMOTE" : "WOULD PROMOTE"} ${c.id} | ${c.color} | ${c.score} | ${c.title}`);
     ctx.catalog.push({
       id: c.id, slug: c.slug, title: c.title,
-      description: `“${c.title}” in bold serif across the back of a boxy unisex ${c.color} tee.`,
+      description: `Back print tee: "${c.title}"\n\nUnisex ${c.color} cotton tee with a bold serif print across the back. Made to order. Shipping is calculated at checkout.`,
       color: c.color, priceEur: 26, compareAtEur: 34, image: c.image,
       print: { lines: c.lines, fontStyle: "normal", inkHex: INK[c.color], scaleX: 0.84, lineHeight: 0.96, artboardWidthRatio: 0.88, artboardTopRatio: 0.17 },
     });
