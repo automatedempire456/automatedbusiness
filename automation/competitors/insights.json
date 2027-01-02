@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2027-01-02T13:42:12.756Z",
+  "sources": [
+    {
+      "id": "dumbfax",
+      "name": "dumbfax.shop",
+      "ok": true,
+      "method": "sitemap",
+      "notes": [
+        "products.json: HTTP 403"
+      ],
+      "baseline": true,
+      "productCount": 103,
+      "added": [],
+      "removed": [],
+      "priceChanges": [],
+      "medianPrice": null,
+      "medianWords": 15,
+      "colors": {}
+    },
+    {
+      "id": "nofltrs",
+      "name": "nofltrs.com",
+      "ok": true,
+      "method": "products.json",
+      "notes": [],
+      "baseline": true,
+      "productCount": 1026,
+      "added": [],
+      "removed": [],
+      "priceChanges": [],
+      "medianPrice": 39.95,
+      "medianWords": 8,
+      "colors": {
+        "black": 977,
+        "white": 959,
+        "red": 274,
+        "cream": 253,
+        "gray": 122,
+        "beige": 95,
+        "navy": 19,
+        "pink": 14,
+        "brown": 12,
+        "blue": 11,
+        "green": 11
+      }
+    }
+  ],
+  "patterns": {
+    "total": 1129,
+    "templates": {
+      "other": 670,
+      "short_warning": 451,
+      "qa": 5,
+      "ceo_of": 3
+    },
+    "openings": [
+      {
+        "opening": "back print comfort",
+        "count": 98
+      },
+      {
+        "opening": "im friendly but",
+        "count": 11
+      },
+      {
+        "opening": "im not flirting",
+        "count": 10
+      },
+      {
+        "opening": "im not a",
+        "count": 10
+      },
+      {
+        "opening": "im too slavic",
+        "count": 10
+      },
+      {
+        "opening": "dont talk to",
+        "count": 9
+      },
+      {
+        "opening": "i dont need",
+        "count": 9
+      },
+      {
+        "opening": "im not 40",
+        "count": 8
+      },
+      {
+        "opening": "if its sweet",
+        "count": 7
+      },
+      {
+        "opening": "if im too",
+        "count": 7
+      }
+    ]
+  },
+  "instagram": {
+    "status": "skipped (IG_USER_ID / IG_ACCESS_TOKEN not set)",
+    "accounts": {}
+  }
+}
