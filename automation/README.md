@@ -72,7 +72,9 @@ Every product uses **Gildan Unisex Softstyle T-Shirt, Printful DTG** (`pro_O7Dd4
 `fourthwallMaxBasePriceUsd`. To change it, edit `config.json`; there is no secret or fallback.
 
 Fourthwall can't change the blank of an existing product. If the lock changes, the next sync creates
-replacements and records the old IDs under `replaces` in `fourthwall-synced.json`. Hide the old ones by hand.
+replacements and records the old IDs under `replaces` in `fourthwall-synced.json`. Each old
+listing is archived once its replacement is live, because hidden ones still count toward the plan's 50-product limit.
+Restore one from Dashboard → Products → Status: Archived.
 
 ## Adding a design
 

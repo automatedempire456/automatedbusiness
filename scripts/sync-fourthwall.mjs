@@ -211,6 +211,25 @@ const findByName = (live, item, exceptId) =>
 /** New items, plus products made on a different blank, which the API can only replace. */
 const needsProduct = (item, synced) => synced[item.id]?.templateId !== CONFIG.fourthwallTemplateId;
 
+/**
+ * Archives the product an entry replaced, which frees a slot under the plan's product limit.
+ * Runs only when the replacement is live under the same name. Undo: Dashboard → Products → Archived.
+ */
+async function archiveReplaced(item, synced) {
+  const entry = synced[item.id];
+  if (!entry?.replaces || entry.replacedArchived || entry.templateId !== CONFIG.fourthwallTemplateId) return;
+  const [now, old] = [await fwFetch(`/products/${entry.fourthwallProductId}`), await fwFetch(`/products/${entry.replaces}`)];
+  const isLive = now?.state?.type === "AVAILABLE" && now?.access?.type === "PUBLIC";
+  if (!isLive || now.id === old?.id || nameKey(now.name) !== nameKey(old?.name)) {
+    console.log(`::warning::Kept ${entry.replaces}: its replacement for "${item.title}" is not confirmed live.`);
+    return;
+  }
+  await fwFetch(`/products/${entry.replaces}`, { method: "DELETE" });
+  entry.replacedArchived = true;
+  saveJson(SYNCED_PATH, synced);
+  console.log(`Archived old listing ${entry.replaces} (${item.title})`);
+}
+
 function writeCoverChecklist(catalog, synced) {
   const done = new Set(
     (fs.existsSync(CHECKLIST_PATH) ? fs.readFileSync(CHECKLIST_PATH, "utf8") : "")
@@ -308,6 +327,8 @@ async function main() {
 
   const { templateId, profitMargin } = await loadLockedTemplate();
 
+  for (const item of catalog) await archiveReplaced(item, synced);
+
   // Deduplicate against live shop product names so re-runs never create duplicates
   const live = await listLiveProducts();
   backfillProductIds(catalog, synced, live);
@@ -350,6 +371,7 @@ async function main() {
       ...(previousId && { replaces: previousId }),
     };
     saveJson(SYNCED_PATH, synced);
+    await archiveReplaced(item, synced);
     createdCount += 1;
     if (createdCount === 1 && created?.productId) {
       const p = await fwFetch(`/products/${created.productId}`).catch((e) => ({ error: e.message }));
