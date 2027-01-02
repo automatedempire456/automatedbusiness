@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: coldfax-insights
+  group: coldfax-repo-write
   cancel-in-progress: false
 
 permissions:
@@ -39,5 +39,5 @@ jobs:
           git add automation/analytics.json
           git diff --cached --quiet && exit 0
           git commit -m "chore(insights): weekly Reel metrics"
-          git pull --rebase
+          git pull --rebase --autostash -X theirs
           git push

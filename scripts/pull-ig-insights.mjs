@@ -1,6 +1,6 @@
 /**
  * Weekly Instagram performance pull. Ranks designs, templates and colours by
- * (saves + shares) / reach and writes automation/analytics.json.
+ * (shares * 2 + saves + likes * 0.25) / reach and writes automation/analytics.json.
  *
  *   node scripts/pull-ig-insights.mjs
  *
@@ -18,6 +18,13 @@ const METRICS = ["reach", "views", "likes", "comments", "shares", "saved"];
 const MAX_SNAPSHOTS = 12;
 // Pulls small samples toward the account average, so one lucky post with 20 views can't win.
 const PRIOR_REACH = 500;
+// A DM share pushes a Reel to new people, so it counts most.
+const points = (m) => (m.shares || 0) * 2 + (m.saved || 0) + (m.likes || 0) * 0.25;
+const ratio = (n, reach) => (reach > 0 ? Number(((n || 0) / reach).toFixed(5)) : null);
+const ratesOf = (m) => ({
+  sharesRate: ratio(m.shares, m.reach), savesRate: ratio(m.saved, m.reach),
+  likesRate: ratio(m.likes, m.reach), viewsPerReach: ratio(m.views, m.reach),
+});
 
 const token = process.env.IG_ACCESS_TOKEN?.trim();
 
@@ -65,17 +72,17 @@ async function fetchMetrics(mediaId, state) {
 function rank(media, keyOf) {
   const groups = {};
   for (const m of media) {
-    const g = (groups[keyOf(m)] ||= { posts: 0, reach: 0, savesAndShares: 0 });
+    const g = (groups[keyOf(m)] ||= { posts: 0, reach: 0, views: 0, shares: 0, saved: 0, likes: 0 });
     g.posts += 1;
-    g.reach += m.latest.reach;
-    g.savesAndShares += (m.latest.saved || 0) + (m.latest.shares || 0);
+    for (const k of ["reach", "views", "shares", "saved", "likes"]) g[k] += m.latest[k] || 0;
   }
   const all = Object.values(groups);
   const reach = all.reduce((n, g) => n + g.reach, 0);
-  const average = reach ? all.reduce((n, g) => n + g.savesAndShares, 0) / reach : 0;
+  const average = reach ? all.reduce((n, g) => n + points(g), 0) / reach : 0;
   for (const g of all) {
-    g.rate = g.reach ? g.savesAndShares / g.reach : 0;
-    g.score = (g.savesAndShares + average * PRIOR_REACH) / (g.reach + PRIOR_REACH);
+    Object.assign(g, ratesOf(g));
+    g.rate = g.reach ? points(g) / g.reach : 0;
+    g.score = (points(g) + average * PRIOR_REACH) / (g.reach + PRIOR_REACH);
   }
   return Object.fromEntries(Object.entries(groups).sort((a, b) => b[1].score - a[1].score));
 }
@@ -110,7 +117,8 @@ async function main() {
   for (const id of ids) {
     try {
       const metrics = await fetchMetrics(id, state);
-      media[id].latest = { ...media[id].latest, ...metrics };
+      const latest = { ...media[id].latest, ...metrics };
+      media[id].latest = { ...latest, ...ratesOf(latest) };
       media[id].snapshots = [...media[id].snapshots, { at: now, ...metrics }].slice(-MAX_SNAPSHOTS);
       pulled += 1;
     } catch (err) {
@@ -135,7 +143,7 @@ async function main() {
   const best = measured.length ? Object.keys(rank(measured, (m) => m.template))[0] : null;
   await notifyDiscord(
     `[cold.fax] Weekly insights: ${pulled}/${ids.length} posts read.` +
-    `${best ? ` Best template by saves+shares per reach: ${best}.` : ""}${state.note ? ` Note: ${state.note}.` : ""}`
+    `${best ? ` Best template by weighted shares, saves and likes per reach: ${best}.` : ""}${state.note ? ` Note: ${state.note}.` : ""}`
   );
 }
 

@@ -17,6 +17,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { classifyTemplate, countWords, loadJson, normalizePhrase, saveJson } from "./lib/shared.mjs";
 
+// Same copy as the live listings. Delivery and returns match what Fourthwall shows at checkout.
+const describeTee = (title) => `Back print tee: "${title}"\n\nSoft ring-spun cotton (153 g/m² / 4.5 oz), unisex classic fit, crisp Printful DTG back print.\n\nFree shipping on 2+ tees, applied automatically at checkout. You save about €7.\n\nMade to order by a local print partner in the US or EU. Estimated delivery: 9–14 days in the US and EU, longer elsewhere. Exact dates show at checkout.\n\nPrint error or defect? Send a photo within 30 days of delivery and we’ll replace or refund it. Made-to-order tees can’t be returned for size or change of mind, except where the law gives you that right (such as 14 days in the EU and UK).`;
+
 const P = (f) => path.resolve("automation", f);
 const TEMPLATES = ["at_first", "qa", "ceo_of", "short_warning"];
 const STATUSES = ["draft", "approved", "rejected", "promoted"];
@@ -241,7 +244,7 @@ function promote(ctx, { id, apply }) {
     console.log(`${apply ? "PROMOTE" : "WOULD PROMOTE"} ${c.id} | ${c.color} | ${c.score} | ${c.title}`);
     ctx.catalog.push({
       id: c.id, slug: c.slug, title: c.title,
-      description: `Back print tee: "${c.title}"\n\nUnisex ${c.color} cotton tee with a bold serif print across the back. Made to order. Shipping is calculated at checkout.`,
+      description: describeTee(c.title),
       color: c.color, priceEur: 26, compareAtEur: 34, image: c.image,
       print: { lines: c.lines, fontStyle: "normal", inkHex: INK[c.color], scaleX: 0.84, lineHeight: 0.96, artboardWidthRatio: 0.88, artboardTopRatio: 0.17 },
     });

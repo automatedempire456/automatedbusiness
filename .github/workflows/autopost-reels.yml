@@ -14,7 +14,7 @@ on:
         default: true
 
 concurrency:
-  group: coldfax-autopost
+  group: coldfax-repo-write
   cancel-in-progress: false
 
 permissions:
@@ -77,5 +77,5 @@ jobs:
           git config user.email "bot@coldfax.shop"
           git add automation/queue.json
           git diff --cached --quiet || git commit -m "chore(autopost): record published reel"
-          git pull --rebase
+          git pull --rebase --autostash -X theirs
           git push

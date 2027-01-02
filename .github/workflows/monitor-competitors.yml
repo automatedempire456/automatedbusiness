@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: coldfax-monitor
+  group: coldfax-repo-write
   cancel-in-progress: false
 
 permissions:
@@ -46,5 +46,5 @@ jobs:
           git add automation/competitors automation/backlog.json
           git diff --cached --quiet && exit 0
           git commit -m "chore(monitor): weekly competitor brief"
-          git pull --rebase
+          git pull --rebase --autostash -X theirs
           git push

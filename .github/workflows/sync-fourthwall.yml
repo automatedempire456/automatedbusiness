@@ -22,7 +22,7 @@ on:
         default: ""
 
 concurrency:
-  group: coldfax-fourthwall
+  group: coldfax-repo-write
   cancel-in-progress: false
 
 permissions:
@@ -82,5 +82,5 @@ jobs:
           git config user.email "bot@coldfax.shop"
           git add automation/fourthwall-synced.json automation/fourthwall-cover-checklist.md
           git diff --cached --quiet || git commit -m "chore(fourthwall): record auto-uploaded products"
-          git pull --rebase
+          git pull --rebase --autostash -X theirs
           git push

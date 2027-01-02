@@ -47,7 +47,7 @@ function requireEnv(name) {
  * 1. Unposted items first, in queue order.
  * 2. If all are posted and config.loopQueue is true, items past config.cooldownDays,
  *    oldest first.
- * 3. With config.prioritizeWinners, step 2 ranks by save+share rate instead. Anything
+ * 3. With config.prioritizeWinners, step 2 ranks by the analytics.json score instead. Anything
  *    that has waited twice the cooldown still goes first, so nothing is starved.
  * In every case the opposite shirt colour to the last post wins if one is available,
  * which keeps the white/black checkerboard grid.

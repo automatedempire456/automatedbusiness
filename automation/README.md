@@ -55,11 +55,10 @@ Actions → Variables*, for example `v25.0`, then run the autopost workflow once
 | `cooldownDays` | Days before a design can repeat. |
 | `captionMode` | `"fixed"` posts `fixedCaption` + `fixedHashtags` every time. `"rotate"` uses each item's `captionVariants` and `hashtagPools`. |
 | `defaultFirstComment` | Used when a queue item has no `firstComment`. |
-| `prioritizeWinners` | Ranks repeats by saves + shares per reach. Designs that waited twice the cooldown still go first. |
+| `prioritizeWinners` | Ranks repeats by (shares × 2 + saves + likes × 0.25) ÷ reach. Designs that waited twice the cooldown still go first. |
 
-With 38 designs at 2 posts a day, an 18.5-day cooldown leaves about one design eligible at a time, so
-`prioritizeWinners` has almost nothing to choose from. Lower `cooldownDays` to about 10 once you have
-a few weeks of insights.
+With 38 designs at 2 posts a day, one full loop takes 19 days. The 14-day cooldown lets the best
+performers repeat about 5 days early.
 
 `textSpan` on a queue item is the left and right edge of the shirt text in the photo, in pixels. The 3:4
 photos lose 25% of their width in a 9:16 Reel, and this keeps the text in frame. Add it to any new photo
@@ -105,7 +104,7 @@ The print check needs `PTSerif-Bold.ttf` and `PTSerif-BoldItalic.ttf` in `automa
 
 - This repo is public, so `competitors/` and `analytics.json` are public too.
 - Add or remove competitors in `competitors/sources.json`. A blocked site is noted in the report and keeps its last data.
-- Check price (**€26**) and colours in Fourthwall after the first sync of any new design.
+- Check price (**$30.67**, €20 profit) and colours in Fourthwall after the first sync of any new design.
 
 ## First-time setup
 1. **Push this project to a PUBLIC GitHub repository** (required so Meta's servers can fetch `automation/out/latest.mp4` over HTTPS — all API keys live safely in GitHub Secrets, never in code).
