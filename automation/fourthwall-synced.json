@@ -226,7 +226,8 @@
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "skippedExisting": true,
     "syncedAt": "2026-12-27T18:41:43.488Z",
-    "replaces": "aa7d6ca4-ab11-49e0-abc8-4a92968e8364"
+    "replaces": "aa7d6ca4-ab11-49e0-abc8-4a92968e8364",
+    "replacedArchived": true
   },
   "prod-ar-allergic": {
     "fourthwallProductId": "6b178626-2efa-4acc-8238-b1001c3a9fcd",
