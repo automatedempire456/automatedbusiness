@@ -22,5 +22,6 @@
   "fourthwallTemplateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
   "fourthwallTemplateName": "Gildan Unisex Softstyle T-Shirt",
   "fourthwallMaxBasePriceUsd": 9.5,
-  "targetNetProfitEur": 20
+  "targetNetProfitEur": 20,
+  "fourthwallPlacementStrategy": "AUTO"
 }

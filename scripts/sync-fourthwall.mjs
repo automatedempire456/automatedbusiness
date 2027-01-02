@@ -336,8 +336,7 @@ async function main() {
         description: item.description,
         productTemplateId: templateId,
         colors: [item.color === "white" ? "White" : "Black"],
-        // The artboard already contains the top margin, so skip Fourthwall's preferred placement.
-        regions: [{ region: "back", imageId, placementStrategy: "FULL_REGION" }],
+        regions: [{ region: "back", imageId, placementStrategy: CONFIG.fourthwallPlacementStrategy }],
         profitMargin,
         publishOnCreate: true,
       }),
