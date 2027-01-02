@@ -157,7 +157,8 @@
   },
   "prod-ar-vitamin-c": {
     "skippedExisting": true,
-    "syncedAt": "2026-12-27T18:41:16.735Z"
+    "syncedAt": "2026-12-27T18:41:16.735Z",
+    "fourthwallProductId": "2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492"
   },
   "prod-ar-pattern": {
     "fourthwallProductId": "ad507ab2-b05b-4517-84af-bf894253a123",
@@ -185,7 +186,8 @@
   },
   "prod-ar-deposits": {
     "skippedExisting": true,
-    "syncedAt": "2026-12-27T18:42:36.339Z"
+    "syncedAt": "2026-12-27T18:42:36.339Z",
+    "fourthwallProductId": "34446c30-8e2b-4b98-86c6-bd47775419d2"
   },
   "prod-ar-polite": {
     "fourthwallProductId": "9707e246-2113-4fdc-8da9-6e7a105b50fe",
