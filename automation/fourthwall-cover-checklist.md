@@ -9,7 +9,7 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 | Done | Product | Shirt | Fourthwall ID | Cover photo | Catalog ID |
 | --- | --- | --- | --- | --- | --- |
 | [ ] | at first i’m shy, then i’m a podcast. | white | `8fc0fc79-34db-41a8-858d-f77215ad7992` | [df_style_01_podcast_1798396502003.jpg](../src/assets/images/df_style_01_podcast_1798396502003.jpg) | `prod-df-podcast` |
-| [x] | are you ok? no, but i’m pretty. | black | `46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5` | [df_style_02_pretty_1798396503170.jpg](../src/assets/images/df_style_02_pretty_1798396503170.jpg) | `prod-df-pretty` |
+| [ ] | are you ok? no, but i’m pretty. | black | `3bb5fa9d-d9f1-46ce-b8c5-fbab0030403c` | [df_style_02_pretty_1798396503170.jpg](../src/assets/images/df_style_02_pretty_1798396503170.jpg) | `prod-df-pretty` |
 | [x] | CEO of ghosting people when my mental health is messed up. | white | `098892e8-4fb1-467d-b689-3fcae24001d9` | [df_style_03_ceo_ghosting_1798396503070.jpg](../src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg) | `prod-df-ceo-ghosting` |
 | [x] | CEO of saying i’m fine then ruining my own evening. | black | `b189188f-f4f2-44a5-9f49-d5b2fa4996ff` | [df_style_04_ceo_fine_1798396503354.jpg](../src/assets/images/df_style_04_ceo_fine_1798396503354.jpg) | `prod-df-ceo-fine` |
 | [x] | are you mad? no, i’m just hungry and tired. | white | `99bfd049-3e28-491a-b50e-1e7e4479e8cf` | [df_style_05_hungry_1798396505526.jpg](../src/assets/images/df_style_05_hungry_1798396505526.jpg) | `prod-df-hungry` |

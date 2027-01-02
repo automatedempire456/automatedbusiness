@@ -127,10 +127,11 @@
     "replaces": "73ff4378-d0b1-465e-b76d-4287e98d5844"
   },
   "prod-df-pretty": {
-    "fourthwallProductId": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5",
-    "imageId": "ffe4be24be416a17ade96f8da883ff9e",
-    "templateId": "pro_8be1acca2fe7403f89",
-    "syncedAt": "2026-12-27T18:39:44.296Z"
+    "fourthwallProductId": "3bb5fa9d-d9f1-46ce-b8c5-fbab0030403c",
+    "imageId": "71a04bc66952186cdf087297223408e5",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+    "syncedAt": "2027-01-02T11:43:19.555Z",
+    "replaces": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5"
   },
   "prod-df-ceo-ghosting": {
     "fourthwallProductId": "098892e8-4fb1-467d-b689-3fcae24001d9",
