@@ -120,10 +120,11 @@
     "syncedAt": "2026-12-23T23:21:28.647Z"
   },
   "prod-df-podcast": {
-    "fourthwallProductId": "73ff4378-d0b1-465e-b76d-4287e98d5844",
-    "imageId": "9c523871e89d7a3059e9748eac8a21fd",
-    "templateId": "pro_8be1acca2fe7403f89",
-    "syncedAt": "2026-12-27T18:39:24.727Z"
+    "fourthwallProductId": "8fc0fc79-34db-41a8-858d-f77215ad7992",
+    "imageId": "7ee6876238acf2ff97cda1437104022e",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+    "syncedAt": "2027-01-02T11:39:00.420Z",
+    "replaces": "73ff4378-d0b1-465e-b76d-4287e98d5844"
   },
   "prod-df-pretty": {
     "fourthwallProductId": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5",

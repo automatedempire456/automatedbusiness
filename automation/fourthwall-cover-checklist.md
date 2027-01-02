@@ -8,7 +8,7 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 
 | Done | Product | Shirt | Fourthwall ID | Cover photo | Catalog ID |
 | --- | --- | --- | --- | --- | --- |
-| [x] | at first i’m shy, then i’m a podcast. | white | `73ff4378-d0b1-465e-b76d-4287e98d5844` | [df_style_01_podcast_1798396502003.jpg](../src/assets/images/df_style_01_podcast_1798396502003.jpg) | `prod-df-podcast` |
+| [ ] | at first i’m shy, then i’m a podcast. | white | `8fc0fc79-34db-41a8-858d-f77215ad7992` | [df_style_01_podcast_1798396502003.jpg](../src/assets/images/df_style_01_podcast_1798396502003.jpg) | `prod-df-podcast` |
 | [x] | are you ok? no, but i’m pretty. | black | `46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5` | [df_style_02_pretty_1798396503170.jpg](../src/assets/images/df_style_02_pretty_1798396503170.jpg) | `prod-df-pretty` |
 | [x] | CEO of ghosting people when my mental health is messed up. | white | `098892e8-4fb1-467d-b689-3fcae24001d9` | [df_style_03_ceo_ghosting_1798396503070.jpg](../src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg) | `prod-df-ceo-ghosting` |
 | [x] | CEO of saying i’m fine then ruining my own evening. | black | `b189188f-f4f2-44a5-9f49-d5b2fa4996ff` | [df_style_04_ceo_fine_1798396503354.jpg](../src/assets/images/df_style_04_ceo_fine_1798396503354.jpg) | `prod-df-ceo-fine` |
@@ -36,7 +36,7 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 | [ ] | ignore the price tag, i needed this. | white | `137c7e74-b862-439c-bc0f-2fb5e5c49ce9` | [bestseller_20_ignore_price_1798061872870.jpg](../src/assets/images/bestseller_20_ignore_price_1798061872870.jpg) | `prod-bs-ignore-price` |
 | [ ] | i need vitamin C (cash) | black | `2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492` | [viral_01_vitamin_c_1797955122405.jpg](../src/assets/images/viral_01_vitamin_c_1797955122405.jpg) | `prod-ar-vitamin-c` |
 | [ ] | i don’t have a type. i have a pattern. | white | `ad507ab2-b05b-4517-84af-bf894253a123` | [viral_02_pattern_1797955123499.jpg](../src/assets/images/viral_02_pattern_1797955123499.jpg) | `prod-ar-pattern` |
-| [ ] | EMOTIONALLY UNAVAILABLE FINANCIALLY WORSE. | black | `aa7d6ca4-ab11-49e0-abc8-4a92968e8364` | [viral_03_unavailable_1797955123868.jpg](../src/assets/images/viral_03_unavailable_1797955123868.jpg) | `prod-ar-unavailable` |
+| [ ] | EMOTIONALLY UNAVAILABLE FINANCIALLY WORSE. | black | `237efc8e-317d-4d42-9f8d-3e693b3ed796` | [viral_03_unavailable_1797955123868.jpg](../src/assets/images/viral_03_unavailable_1797955123868.jpg) | `prod-ar-unavailable` |
 | [ ] | i’m allergic to small talk and being broke. | white | `02fd6de5-5acb-479c-834d-744c8f80a297` | [viral_04_allergic_1797955127419.jpg](../src/assets/images/viral_04_allergic_1797955127419.jpg) | `prod-ar-allergic` |
 | [ ] | i peaked in my own head. | black | `4258f913-a8fa-4336-8d40-06ede9d78b5b` | [viral_05_peaked_1797955126239.jpg](../src/assets/images/viral_05_peaked_1797955126239.jpg) | `prod-ar-peaked` |
 | [ ] | currently accepting deposits. | white | `34446c30-8e2b-4b98-86c6-bd47775419d2` | [viral_06_deposits_1797955128092.jpg](../src/assets/images/viral_06_deposits_1797955128092.jpg) | `prod-ar-deposits` |
