@@ -4,16 +4,18 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 
 1. Open **Fourthwall Dashboard → Products** and pick the product.
 2. Go to **Photography & design**, upload the matching photo and drag it to first position.
-3. Mark the row `[x]`. Ticks are kept when this file is regenerated.
+3. On new products, drag the second photo (flat back view with the print cut off) to the end of **Inactive photos**.
+   It is a Fourthwall preview fault; the print itself is fine.
+4. Mark the row `[x]`. Ticks are kept when this file is regenerated.
 
 | Done | Product | Shirt | Fourthwall ID | Cover photo | Catalog ID |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | at first i’m shy, then i’m a podcast. | white | `8fc0fc79-34db-41a8-858d-f77215ad7992` | [df_style_01_podcast_1798396502003.jpg](../src/assets/images/df_style_01_podcast_1798396502003.jpg) | `prod-df-podcast` |
-| [ ] | are you ok? no, but i’m pretty. | black | `3bb5fa9d-d9f1-46ce-b8c5-fbab0030403c` | [df_style_02_pretty_1798396503170.jpg](../src/assets/images/df_style_02_pretty_1798396503170.jpg) | `prod-df-pretty` |
-| [ ] | CEO of ghosting people when my mental health is messed up. | white | `fce666f8-5839-40dc-b800-fb21ac5072c4` | [df_style_03_ceo_ghosting_1798396503070.jpg](../src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg) | `prod-df-ceo-ghosting` |
-| [ ] | CEO of saying i’m fine then ruining my own evening. | black | `26844135-ace1-4736-8ddc-cf6f7f4c8889` | [df_style_04_ceo_fine_1798396503354.jpg](../src/assets/images/df_style_04_ceo_fine_1798396503354.jpg) | `prod-df-ceo-fine` |
-| [ ] | are you mad? no, i’m just hungry and tired. | white | `50016a52-bbd9-4f16-853c-a586cd48cd2e` | [df_style_05_hungry_1798396505526.jpg](../src/assets/images/df_style_05_hungry_1798396505526.jpg) | `prod-df-hungry` |
-| [ ] | at first i’m quiet, then i overshare for 3 hours. | black | `918fea46-40c4-4412-98dd-3bab560dd500` | [df_style_06_overshare_1798396505420.jpg](../src/assets/images/df_style_06_overshare_1798396505420.jpg) | `prod-df-overshare` |
+| [x] | at first i’m shy, then i’m a podcast. | white | `8fc0fc79-34db-41a8-858d-f77215ad7992` | [df_style_01_podcast_1798396502003.jpg](../src/assets/images/df_style_01_podcast_1798396502003.jpg) | `prod-df-podcast` |
+| [x] | are you ok? no, but i’m pretty. | black | `3bb5fa9d-d9f1-46ce-b8c5-fbab0030403c` | [df_style_02_pretty_1798396503170.jpg](../src/assets/images/df_style_02_pretty_1798396503170.jpg) | `prod-df-pretty` |
+| [x] | CEO of ghosting people when my mental health is messed up. | white | `fce666f8-5839-40dc-b800-fb21ac5072c4` | [df_style_03_ceo_ghosting_1798396503070.jpg](../src/assets/images/df_style_03_ceo_ghosting_1798396503070.jpg) | `prod-df-ceo-ghosting` |
+| [x] | CEO of saying i’m fine then ruining my own evening. | black | `26844135-ace1-4736-8ddc-cf6f7f4c8889` | [df_style_04_ceo_fine_1798396503354.jpg](../src/assets/images/df_style_04_ceo_fine_1798396503354.jpg) | `prod-df-ceo-fine` |
+| [x] | are you mad? no, i’m just hungry and tired. | white | `50016a52-bbd9-4f16-853c-a586cd48cd2e` | [df_style_05_hungry_1798396505526.jpg](../src/assets/images/df_style_05_hungry_1798396505526.jpg) | `prod-df-hungry` |
+| [x] | at first i’m quiet, then i overshare for 3 hours. | black | `918fea46-40c4-4412-98dd-3bab560dd500` | [df_style_06_overshare_1798396505420.jpg](../src/assets/images/df_style_06_overshare_1798396505420.jpg) | `prod-df-overshare` |
 | [ ] | I’m not flirting, I’m just hot and friendly. | black | `29b3aa74-7f63-4e28-9379-6db8458907e2` | [bestseller_01_flirting_1797975043563.jpg](../src/assets/images/bestseller_01_flirting_1797975043563.jpg) | `prod-bs-flirting` |
 | [ ] | someone’s therapist definitely knows my full name. | white | `3fe12eef-1931-4c02-91cf-286b6d8283dd` | [bestseller_02_therapist_1797975043219.jpg](../src/assets/images/bestseller_02_therapist_1797975043219.jpg) | `prod-bs-therapist` |
 | [ ] | don’t party with me if you have plans tomorrow. | black | `e2d7474b-0a76-4a95-b679-f5df10e8adfb` | [bestseller_03_party_1797975042819.jpg](../src/assets/images/bestseller_03_party_1797975042819.jpg) | `prod-bs-party` |
@@ -34,9 +36,9 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 | [ ] | please stop talking to me before 2 pm. | white | `e5a78213-9df0-490c-8b0a-5950b669f085` | [bestseller_18_before_2pm_1798061872028.jpg](../src/assets/images/bestseller_18_before_2pm_1798061872028.jpg) | `prod-bs-2pm` |
 | [ ] | wrong decisions, great stories. | black | `31fb5d7e-e1ed-40b4-8185-65c95dd0839f` | [bestseller_19_wrong_decisions_1798061871954.jpg](../src/assets/images/bestseller_19_wrong_decisions_1798061871954.jpg) | `prod-bs-wrong-decisions` |
 | [ ] | ignore the price tag, i needed this. | white | `47c1a1c0-6960-4485-9650-961e83a41301` | [bestseller_20_ignore_price_1798061872870.jpg](../src/assets/images/bestseller_20_ignore_price_1798061872870.jpg) | `prod-bs-ignore-price` |
-| [ ] | i need vitamin C (cash) | black | `2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492` | [viral_01_vitamin_c_1797955122405.jpg](../src/assets/images/viral_01_vitamin_c_1797955122405.jpg) | `prod-ar-vitamin-c` |
+| [x] | i need vitamin C (cash) | black | `2fd6ca68-10e6-4b51-9fdf-7b9c8adb8492` | [viral_01_vitamin_c_1797955122405.jpg](../src/assets/images/viral_01_vitamin_c_1797955122405.jpg) | `prod-ar-vitamin-c` |
 | [ ] | i don’t have a type. i have a pattern. | white | `afcf9b30-1d2c-4af3-a4d5-8c714fc99f3b` | [viral_02_pattern_1797955123499.jpg](../src/assets/images/viral_02_pattern_1797955123499.jpg) | `prod-ar-pattern` |
-| [ ] | EMOTIONALLY UNAVAILABLE FINANCIALLY WORSE. | black | `237efc8e-317d-4d42-9f8d-3e693b3ed796` | [viral_03_unavailable_1797955123868.jpg](../src/assets/images/viral_03_unavailable_1797955123868.jpg) | `prod-ar-unavailable` |
+| [x] | EMOTIONALLY UNAVAILABLE FINANCIALLY WORSE. | black | `237efc8e-317d-4d42-9f8d-3e693b3ed796` | [viral_03_unavailable_1797955123868.jpg](../src/assets/images/viral_03_unavailable_1797955123868.jpg) | `prod-ar-unavailable` |
 | [ ] | i’m allergic to small talk and being broke. | white | `6b178626-2efa-4acc-8238-b1001c3a9fcd` | [viral_04_allergic_1797955127419.jpg](../src/assets/images/viral_04_allergic_1797955127419.jpg) | `prod-ar-allergic` |
 | [ ] | i peaked in my own head. | black | `e1fbc586-c5d5-4f94-afaf-73aa73547526` | [viral_05_peaked_1797955126239.jpg](../src/assets/images/viral_05_peaked_1797955126239.jpg) | `prod-ar-peaked` |
 | [ ] | currently accepting deposits. | white | `34446c30-8e2b-4b98-86c6-bd47775419d2` | [viral_06_deposits_1797955128092.jpg](../src/assets/images/viral_06_deposits_1797955128092.jpg) | `prod-ar-deposits` |

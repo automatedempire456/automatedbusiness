@@ -190,7 +190,8 @@ async function listTemplates() {
   }
 }
 
-const nameKey = (name) => String(name || "").toLowerCase().trim();
+// Ignores case, spacing and punctuation, so "a. b." and "A B" count as the same design.
+const nameKey = (name) => String(name || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 // The endpoint returns 20 products per page by default, so read every page.
 async function listLiveProducts() {
@@ -253,7 +254,9 @@ Fourthwall's API cannot upload custom gallery photos, so each cover is swapped b
 
 1. Open **Fourthwall Dashboard → Products** and pick the product.
 2. Go to **Photography & design**, upload the matching photo and drag it to first position.
-3. Mark the row \`[x]\`. Ticks are kept when this file is regenerated.
+3. On new products, drag the second photo (flat back view with the print cut off) to the end of **Inactive photos**.
+   It is a Fourthwall preview fault; the print itself is fine.
+4. Mark the row \`[x]\`. Ticks are kept when this file is regenerated.
 
 | Done | Product | Shirt | Fourthwall ID | Cover photo | Catalog ID |
 | --- | --- | --- | --- | --- | --- |
@@ -312,6 +315,7 @@ async function main() {
     console.log("All catalog products are already synced to Fourthwall.");
     if (!DRY_RUN && process.env.FOURTHWALL_API_USERNAME?.trim()) {
       backfillProductIds(catalog, synced, await listLiveProducts());
+      for (const item of catalog) await archiveReplaced(item, synced);
     }
     if (!DRY_RUN) writeCoverChecklist(catalog, synced);
     return;
