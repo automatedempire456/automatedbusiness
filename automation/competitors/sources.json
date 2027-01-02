@@ -1,7 +1,7 @@
 {
   "sources": [
     { "id": "dumbfax", "name": "dumbfax.shop", "baseUrl": "https://dumbfax.shop", "instagram": "dumbbfax", "enabled": true },
-    { "id": "nofltrs", "name": "nofltrs.com", "baseUrl": "https://nofltrs.com", "instagram": null, "enabled": true },
-    { "id": "wearcaption", "name": "wearcaption", "baseUrl": null, "instagram": "wearcaption", "enabled": true }
+    { "id": "nofltrs", "name": "nofltrs.com", "baseUrl": "https://nofltrs.com", "instagram": "nofltrs_official", "enabled": true },
+    { "id": "wearcaption", "name": "wearcaption", "baseUrl": null, "instagram": null, "enabled": false }
   ]
 }
