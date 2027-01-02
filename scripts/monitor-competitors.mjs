@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  GRAPH_VERSION, classifyTemplate, countWords, loadJson, normalizePhrase, notifyDiscord, saveJson,
+  GRAPH_VERSION, classifyTemplate, countWords, isInstagramLogin, loadJson, normalizePhrase, notifyDiscord, saveJson,
 } from "./lib/shared.mjs";
 
 const DIR = path.resolve("automation/competitors");
@@ -156,6 +156,7 @@ async function readInstagram(sources) {
   const user = process.env.IG_USER_ID?.trim();
   const token = process.env.IG_ACCESS_TOKEN?.trim();
   if (!user || !token) return { status: "skipped (IG_USER_ID / IG_ACCESS_TOKEN not set)", accounts: {} };
+  if (isInstagramLogin(token)) return { status: "skipped (Business Discovery needs a Facebook Login token)", accounts: {} };
   const accounts = {};
   const notes = [];
   for (const { instagram } of sources.filter((s) => s.instagram)) {

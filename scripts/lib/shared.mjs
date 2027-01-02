@@ -6,6 +6,14 @@ import path from "node:path";
 // Meta removes v21.0 on 2027-01-21. Override with the GRAPH_API_VERSION repo variable.
 export const GRAPH_VERSION = process.env.GRAPH_API_VERSION?.trim() || "v21.0";
 
+/**
+ * Two kinds of token work. Instagram Login tokens ("IG...") need no Facebook Page and use
+ * graph.instagram.com. Facebook Login tokens ("EA...") use graph.facebook.com.
+ */
+export const isInstagramLogin = (token) => String(token || "").startsWith("IG");
+export const graphBase = (token) =>
+  `https://${isInstagramLogin(token) ? "graph.instagram.com" : "graph.facebook.com"}/${GRAPH_VERSION}`;
+
 export function loadJson(filePath, fallback) {
   if (!fs.existsSync(filePath)) {
     if (fallback !== undefined) return fallback;

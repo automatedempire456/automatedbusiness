@@ -25,15 +25,23 @@ option, and unaudited TikTok apps can only post private videos.
 
 | Secret | Needed for | Required? |
 | --- | --- | --- |
-| `IG_USER_ID`, `IG_ACCESS_TOKEN` | Reels, insights, competitor Instagram metrics | Required for Instagram |
+| `IG_ACCESS_TOKEN` | Reels and insights | Required for Instagram |
 | `FOURTHWALL_API_USERNAME`, `FOURTHWALL_API_PASSWORD` | Product creation | Required for Fourthwall |
-| `META_APP_ID`, `META_APP_SECRET` | Monthly token refresh | Required for the refresh |
 | `GH_PAT` | Saving the refreshed token | Required for a hands-free refresh |
 | `FOURTHWALL_TEMPLATE_ID` | Choosing another blank tee | Optional |
 | `DISCORD_WEBHOOK_URL` | Alerts | Optional |
+| `IG_USER_ID`, `META_APP_ID`, `META_APP_SECRET` | Facebook Login tokens only | Optional |
 
-Token scopes: `instagram_basic`, `pages_show_list` and `instagram_content_publish` to post,
-`instagram_manage_comments` for the first comment, and `instagram_manage_insights` for reach, saves and shares.
+### Which Instagram token
+
+- **Instagram Login (simplest, no Facebook Page):** in the Meta app dashboard, open *Instagram → API setup
+  with Instagram business login* and click **Generate token**. Permissions: `instagram_business_basic`,
+  `instagram_business_content_publish`, `instagram_business_manage_comments`, `instagram_business_manage_insights`.
+- **Facebook Login:** needs a linked Facebook Page and the three optional secrets above. Its only extra is competitor
+  Instagram metrics. Permissions: `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`,
+  `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`.
+
+The scripts detect which kind you saved.
 
 ### Before 21 January 2027: move off Graph API v21.0
 
@@ -91,10 +99,8 @@ The print check needs `PTSerif-Bold.ttf` and `PTSerif-BoldItalic.ttf` in `automa
 
 ## First-time setup
 1. **Push this project to a PUBLIC GitHub repository** (required so Meta's servers can fetch `automation/out/latest.mp4` over HTTPS — all API keys live safely in GitHub Secrets, never in code).
-2. **Switch `@cold.fax` to an Instagram Business account** linked to a free Facebook Page.
-3. **Create a free Meta Developer App** at `developers.facebook.com`:
-   - Add **Instagram** product and grant the token scopes listed above.
-   - Copy your numeric **Instagram Business Account ID** (`IG_USER_ID`), 60-day **Access Token** (`IG_ACCESS_TOKEN`), **App ID** (`META_APP_ID`), and **App Secret** (`META_APP_SECRET`).
+2. **Switch `@cold.fax` to an Instagram Business account.**
+3. **Create a free Meta app** of type Business at `developers.facebook.com` and generate the token described above.
 4. **Grab your Fourthwall Open API keys** (`Fourthwall Dashboard → Settings → For Developers`):
    - Copy your Open API **Username** (`FOURTHWALL_API_USERNAME`) and **Password** (`FOURTHWALL_API_PASSWORD`).
 5. **Add the GitHub Secrets** listed above (`Repo Settings → Secrets and variables → Actions`).

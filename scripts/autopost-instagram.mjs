@@ -8,8 +8,8 @@
  *   node scripts/autopost-instagram.mjs publish   -> publishes via Meta Graph API & updates queue
  *
  * Required GitHub Secrets for live publishing:
- *   IG_USER_ID           Your Instagram Business Account ID
- *   IG_ACCESS_TOKEN      Long-lived Meta Graph API token (instagram_content_publish)
+ *   IG_ACCESS_TOKEN      Long-lived token, from Instagram Login or Facebook Login
+ *   IG_USER_ID           Instagram account ID. Only needed with a Facebook Login token
  *
  * Optional GitHub Secrets:
  *   DISCORD_WEBHOOK_URL  Free webhook URL for publish/error alerts
@@ -18,9 +18,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  GRAPH_VERSION,
   buildStaticReel,
+  graphBase,
   indexCatalogByImage,
+  isInstagramLogin,
   loadJson,
   notifyDiscord,
   saveJson,
@@ -81,7 +82,7 @@ function selectNextItem(queue, config, colorOf, scores) {
 }
 
 async function graphPost(endpoint, params) {
-  const url = `https://graph.facebook.com/${GRAPH_VERSION}/${endpoint}`;
+  const url = `${graphBase(params.access_token)}/${endpoint}`;
   const res = await fetch(url, {
     method: "POST",
     body: new URLSearchParams(params),
@@ -97,7 +98,7 @@ async function graphPost(endpoint, params) {
 
 async function graphGet(endpoint, params) {
   const qs = new URLSearchParams(params).toString();
-  const url = `https://graph.facebook.com/${GRAPH_VERSION}/${endpoint}?${qs}`;
+  const url = `${graphBase(params.access_token)}/${endpoint}?${qs}`;
   const res = await fetch(url);
   const data = await res.json();
   if (!res.ok || data.error) {
@@ -223,8 +224,14 @@ async function main() {
     return;
   }
 
-  const igUserId = requireEnv("IG_USER_ID");
   const accessToken = requireEnv("IG_ACCESS_TOKEN");
+  let igUserId = process.env.IG_USER_ID?.trim();
+  if (!igUserId && isInstagramLogin(accessToken)) {
+    const me = await graphGet("me", { fields: "user_id,username", access_token: accessToken });
+    igUserId = me.user_id;
+    console.log(`Publishing as @${me.username}`);
+  }
+  if (!igUserId) igUserId = requireEnv("IG_USER_ID");
 
   let container;
   if (postFormat === "reels") {

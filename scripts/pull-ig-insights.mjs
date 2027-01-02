@@ -4,12 +4,12 @@
  *
  *   node scripts/pull-ig-insights.mjs
  *
- * Env: IG_ACCESS_TOKEN (needs instagram_manage_insights for reach, saves and shares).
+ * Env: IG_ACCESS_TOKEN (needs the manage_insights permission for reach, saves and shares).
  * Without the token or the scope it reports why and exits 0.
  */
 import path from "node:path";
 import {
-  GRAPH_VERSION, classifyTemplate, indexCatalogByImage, loadJson, notifyDiscord, saveJson,
+  classifyTemplate, graphBase, indexCatalogByImage, loadJson, notifyDiscord, saveJson,
 } from "./lib/shared.mjs";
 
 const ANALYTICS_PATH = path.resolve("automation/analytics.json");
@@ -23,7 +23,7 @@ const token = process.env.IG_ACCESS_TOKEN?.trim();
 
 async function graph(endpoint, params) {
   const qs = new URLSearchParams({ ...params, access_token: token });
-  const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${endpoint}?${qs}`, { signal: AbortSignal.timeout(30_000) });
+  const res = await fetch(`${graphBase(token)}/${endpoint}?${qs}`, { signal: AbortSignal.timeout(30_000) });
   const data = await res.json();
   if (data.error) throw Object.assign(new Error(data.error.message), { code: data.error.code });
   return data;
@@ -43,7 +43,7 @@ async function fetchMetrics(mediaId, state) {
       if (isToken(err)) throw err;
       if (isPermission(err)) {
         state.insights = false;
-        state.note = "instagram_manage_insights is not granted, so only likes and comments are available";
+        state.note = "the manage_insights permission is not granted, so only likes and comments are available";
       } else {
         // One unsupported metric fails the whole request, so ask for each separately.
         const out = {};

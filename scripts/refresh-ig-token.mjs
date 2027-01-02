@@ -4,8 +4,8 @@
  *
  * Required Secrets:
  *   IG_ACCESS_TOKEN     Current long-lived Meta token
- *   META_APP_ID         Meta Developer App ID
- *   META_APP_SECRET     Meta Developer App Secret
+ *   META_APP_ID         Meta Developer App ID (Facebook Login tokens only)
+ *   META_APP_SECRET     Meta Developer App Secret (Facebook Login tokens only)
  *
  * Optional Secrets:
  *   GH_PAT              Fine-grained GitHub PAT with Actions Secrets write permission
@@ -14,6 +14,7 @@
  */
 
 import { execFileSync } from "node:child_process";
+import { isInstagramLogin } from "./lib/shared.mjs";
 
 const GRAPH_VERSION = process.env.GRAPH_API_VERSION?.trim() || "v21.0";
 
@@ -41,19 +42,21 @@ async function notifyDiscord(message) {
 
 async function main() {
   const currentToken = requireEnv("IG_ACCESS_TOKEN");
-  const appId = requireEnv("META_APP_ID");
-  const appSecret = requireEnv("META_APP_SECRET");
+  let url;
+  if (isInstagramLogin(currentToken)) {
+    const qs = new URLSearchParams({ grant_type: "ig_refresh_token", access_token: currentToken });
+    url = `https://graph.instagram.com/refresh_access_token?${qs}`;
+  } else {
+    const qs = new URLSearchParams({
+      grant_type: "fb_exchange_token",
+      client_id: requireEnv("META_APP_ID"),
+      client_secret: requireEnv("META_APP_SECRET"),
+      fb_exchange_token: currentToken,
+    });
+    url = `https://graph.facebook.com/${GRAPH_VERSION}/oauth/access_token?${qs}`;
+  }
 
-  const qs = new URLSearchParams({
-    grant_type: "fb_exchange_token",
-    client_id: appId,
-    client_secret: appSecret,
-    fb_exchange_token: currentToken,
-  }).toString();
-
-  const res = await fetch(
-    `https://graph.facebook.com/${GRAPH_VERSION}/oauth/access_token?${qs}`
-  );
+  const res = await fetch(url);
   const data = await res.json();
 
   if (!res.ok || !data.access_token) {
