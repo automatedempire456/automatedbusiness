@@ -4,41 +4,48 @@
     "imageId": "9abb5a6ab7318e80b7da0101483049b9",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:47:15.177Z",
-    "replaces": "86f3d735-e06a-4942-be6b-0f1a67fecf13"
+    "replaces": "86f3d735-e06a-4942-be6b-0f1a67fecf13",
+    "replacedArchived": true
   },
   "prod-bs-therapist": {
     "fourthwallProductId": "3fe12eef-1931-4c02-91cf-286b6d8283dd",
     "imageId": "8abfa48ae335168e6da3a15d73e470c2",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:47:35.176Z",
-    "replaces": "2bda6317-0d31-49dd-bb4e-fca906e0c794"
+    "replaces": "2bda6317-0d31-49dd-bb4e-fca906e0c794",
+    "replacedArchived": true
   },
   "prod-bs-party": {
     "fourthwallProductId": "e2d7474b-0a76-4a95-b679-f5df10e8adfb",
     "imageId": "51b5ff1898b56da3208a44455d23be1e",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:47:55.036Z",
-    "replaces": "a8d553a2-9449-4e1e-b1fc-0be40325290e"
+    "replaces": "a8d553a2-9449-4e1e-b1fc-0be40325290e",
+    "replacedArchived": true
   },
   "prod-bs-wrong": {
     "fourthwallProductId": "5f45209f-9002-41ef-9f27-bf30639cb354",
     "imageId": "a395e546b1200dec56fd877f08c9a536",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:48:14.929Z",
-    "replaces": "28ae3da4-adca-42c9-822a-e4591d642276"
+    "replaces": "28ae3da4-adca-42c9-822a-e4591d642276",
+    "replacedArchived": true
   },
   "prod-bs-trusts-me": {
     "fourthwallProductId": "4e82d414-24a0-4118-9e21-388600a147e9",
     "imageId": "f8d4a1fb3d5d6230ec85283c8f872db1",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:48:34.989Z",
-    "replaces": "027ba4b4-5d5f-4ecb-81d8-136c1e86e5e2"
+    "replaces": "027ba4b4-5d5f-4ecb-81d8-136c1e86e5e2",
+    "replacedArchived": true
   },
   "prod-bs-too-much": {
-    "fourthwallProductId": "6b76393a-b05c-473b-8d2f-5ff93e5a3823",
-    "imageId": "728721fc7a7c97723c603b44f9830e44",
-    "templateId": "pro_8be1acca2fe7403f89",
-    "syncedAt": "2026-12-23T23:16:42.501Z"
+    "fourthwallProductId": "ab0c34bb-e5e2-4e0c-92ec-5d3501741c8b",
+    "imageId": "6acaaf15877f0d20b8298a073763b9ed",
+    "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
+    "syncedAt": "2027-01-02T11:51:41.876Z",
+    "replaces": "6b76393a-b05c-473b-8d2f-5ff93e5a3823",
+    "replacedArchived": true
   },
   "prod-bs-fall-in-love": {
     "fourthwallProductId": "20259bda-bf25-4657-95bf-8abdb587a8d7",
@@ -129,42 +136,48 @@
     "imageId": "7ee6876238acf2ff97cda1437104022e",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:39:00.420Z",
-    "replaces": "73ff4378-d0b1-465e-b76d-4287e98d5844"
+    "replaces": "73ff4378-d0b1-465e-b76d-4287e98d5844",
+    "replacedArchived": true
   },
   "prod-df-pretty": {
     "fourthwallProductId": "3bb5fa9d-d9f1-46ce-b8c5-fbab0030403c",
     "imageId": "71a04bc66952186cdf087297223408e5",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:43:19.555Z",
-    "replaces": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5"
+    "replaces": "46bca9bf-82be-4b8f-8a09-f9ce76cdc3f5",
+    "replacedArchived": true
   },
   "prod-df-ceo-ghosting": {
     "fourthwallProductId": "fce666f8-5839-40dc-b800-fb21ac5072c4",
     "imageId": "497d94900c993f2352bf5af00fe08244",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:45:54.472Z",
-    "replaces": "098892e8-4fb1-467d-b689-3fcae24001d9"
+    "replaces": "098892e8-4fb1-467d-b689-3fcae24001d9",
+    "replacedArchived": true
   },
   "prod-df-ceo-fine": {
     "fourthwallProductId": "26844135-ace1-4736-8ddc-cf6f7f4c8889",
     "imageId": "f4f3023c5ce52130d115693cb666256a",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:46:14.789Z",
-    "replaces": "b189188f-f4f2-44a5-9f49-d5b2fa4996ff"
+    "replaces": "b189188f-f4f2-44a5-9f49-d5b2fa4996ff",
+    "replacedArchived": true
   },
   "prod-df-hungry": {
     "fourthwallProductId": "50016a52-bbd9-4f16-853c-a586cd48cd2e",
     "imageId": "697287ebe7be2fc5687fc47b7241b5dd",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:46:34.877Z",
-    "replaces": "99bfd049-3e28-491a-b50e-1e7e4479e8cf"
+    "replaces": "99bfd049-3e28-491a-b50e-1e7e4479e8cf",
+    "replacedArchived": true
   },
   "prod-df-overshare": {
     "fourthwallProductId": "918fea46-40c4-4412-98dd-3bab560dd500",
     "imageId": "45333ca5e83127ef4292535e37705899",
     "templateId": "pro_O7Dd4-6JTUuq48NSUd3TMg",
     "syncedAt": "2027-01-02T11:46:55.050Z",
-    "replaces": "c89c710a-eaac-4e31-a591-8033af58a60e"
+    "replaces": "c89c710a-eaac-4e31-a591-8033af58a60e",
+    "replacedArchived": true
   },
   "prod-ar-vitamin-c": {
     "skippedExisting": true,
